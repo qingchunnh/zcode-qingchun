@@ -1,0 +1,170 @@
+name: Desktop Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Resolve source and toolchain
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      source_sha: ${{ steps.meta.outputs.source_sha }}
+      source_version: ${{ steps.meta.outputs.source_version }}
+      node_version: ${{ steps.meta.outputs.node_version }}
+      pnpm_version: ${{ steps.meta.outputs.pnpm_version }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Resolve commit and toolchain
+        id: meta
+        shell: bash
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require("node:child_process");
+          const { appendFileSync, readFileSync } = require("node:fs");
+
+          const config = readFileSync("mise.toml", "utf8");
+          const readVersion = (tool) => {
+            const match = config.match(
+              new RegExp(`^[ \\t]*${tool}[ \\t]*=[ \\t]*["']([^"']+)["']`, "m"),
+            );
+            if (!match) {
+              throw new Error(`Missing ${tool} version in mise.toml`);
+            }
+            return match[1];
+          };
+
+          const sourceSha = execFileSync("git", ["rev-parse", "HEAD"], {
+            encoding: "utf8",
+          }).trim();
+          const sourceVersion = JSON.parse(readFileSync("package.json", "utf8")).version;
+
+          appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            `source_sha=${sourceSha}\n` +
+              `source_version=${sourceVersion}\n` +
+              `node_version=${readVersion("node")}\n` +
+              `pnpm_version=${readVersion("pnpm")}\n`,
+          );
+          NODE
+
+  build:
+    name: Bundle ${{ matrix.target-os }}/${{ matrix.target-arch }}
+    needs: prepare
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            target-os: mac
+            target-arch: arm64
+          - runner: windows-latest
+            target-os: win
+            target-arch: x64
+          - runner: windows-latest
+            target-os: win
+            target-arch: arm64
+          - runner: ubuntu-latest
+            target-os: linux
+            target-arch: x64
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ needs.prepare.outputs.source_sha }}
+          persist-credentials: false
+
+      - name: Install Linux packaging tools
+        if: matrix.target-os == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libarchive-tools rpm xz-utils
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: ${{ needs.prepare.outputs.pnpm_version }}
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ needs.prepare.outputs.node_version }}
+
+      - name: Generate lockfile and install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Bundle desktop app on Windows
+        if: matrix.target-os == 'win'
+        shell: pwsh
+        env:
+          ZCODE_ENV: production
+        run: |
+          Remove-Item Env:PSModulePath -ErrorAction SilentlyContinue
+          pnpm bundle:desktop -- --os ${{ matrix.target-os }} --arch ${{ matrix.target-arch }}
+
+      - name: Bundle desktop app on macOS and Linux
+        if: matrix.target-os != 'win'
+        shell: bash
+        env:
+          ZCODE_ENV: production
+        run: pnpm bundle:desktop -- --os ${{ matrix.target-os }} --arch ${{ matrix.target-arch }}
+
+      - name: Upload desktop artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: desktop-${{ matrix.target-os }}-${{ matrix.target-arch }}
+          path: |
+            packages/desktop/dist/*.dmg
+            packages/desktop/dist/*.zip
+            packages/desktop/dist/*.exe
+            packages/desktop/dist/*.AppImage
+            packages/desktop/dist/*.deb
+            packages/desktop/dist/*.rpm
+            packages/desktop/dist/*.pkg.tar.zst
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    name: Publish Release
+    needs:
+      - prepare
+      - build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Download desktop artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: desktop-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        working-directory: release-assets
+        shell: bash
+        run: sha256sum ./* > SHA256SUMS
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ needs.prepare.outputs.source_version }}
+          name: zcode-qingchun ${{ needs.prepare.outputs.source_version }}
+          prerelease: false
+          files: release-assets/*
+          fail_on_unmatched_files: true

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Static Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Resolve toolchain
+        id: toolchain
+        shell: bash
+        run: |
+          node <<'NODE'
+          const { appendFileSync, readFileSync } = require("node:fs");
+
+          const config = readFileSync("mise.toml", "utf8");
+          for (const tool of ["node", "pnpm"]) {
+            const match = config.match(
+              new RegExp(`^[ \\t]*${tool}[ \\t]*=[ \\t]*["']([^"']+)["']`, "m"),
+            );
+            if (!match) {
+              throw new Error(`Missing ${tool} version in mise.toml`);
+            }
+            appendFileSync(
+              process.env.GITHUB_OUTPUT,
+              `${tool}_version=${match[1]}\n`,
+            );
+          }
+          NODE
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: ${{ steps.toolchain.outputs.pnpm_version }}
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ steps.toolchain.outputs.node_version }}
+          cache: pnpm
+
+      - name: Update lockfile and install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Format Check
+        run: pnpm fmt:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type Check
+        run: pnpm typecheck
