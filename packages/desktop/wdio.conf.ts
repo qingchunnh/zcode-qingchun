@@ -5755,6 +5755,18 @@ export const config: WebdriverIO.Config = {
             ),
           )
         ) {
+          if (!specs.some((spec) => spec.endsWith("preinstalled-tools-controls.test.ts"))) {
+            // 下载链路用例显式开启自动预装，不再依赖产品缺省；controls 保留缺省设置，
+            // 先用有真实目标的夹具证明默认启动不会发出下载请求。
+            const settings = JSON.parse(await readFile(E2E_APP_SETTINGS_FILE, "utf8")) as Record<
+              string,
+              unknown
+            >;
+            await writeFile(
+              E2E_APP_SETTINGS_FILE,
+              JSON.stringify({ ...settings, preinstalledToolsAutoInstall: true }, null, 2),
+            );
+          }
           preinstalledToolsFixture = await (
             specs.some((spec) => spec.endsWith("preinstalled-tools-python-resource.test.ts"))
               ? (directory: string) => {

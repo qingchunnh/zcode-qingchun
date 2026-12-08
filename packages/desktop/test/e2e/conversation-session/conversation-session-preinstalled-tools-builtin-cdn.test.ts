@@ -26,7 +26,7 @@ const state = () =>
   });
 
 describe("内置预装资源真实 CDN（待审核）", () => {
-  it("按平台从默认 CDN 安装，并通过公开入口运行资源检查", async function () {
+  it("默认关闭，显式开启后按平台从默认 CDN 安装并运行资源检查", async function () {
     // 真实 CDN 的五个大包在低带宽链路上可能需要数十分钟；失败状态仍立即结束等待。
     this.timeout(3600000);
     await prepareV4ConversationE2E();
@@ -57,7 +57,8 @@ describe("内置预装资源真实 CDN（待审核）", () => {
       timeoutMsg: "内置预装清单未完成初始化",
     });
     const initial = await state();
-    expect(initial.autoInstallEnabled).toBe(true);
+    expect(initial.autoInstallEnabled).toBe(false);
+    expect(initial.tools.every((tool) => tool.status === "not-installed")).toBe(true);
     expect(initial.tools.map((tool) => tool.toolId)).toEqual([
       "python",
       "qpdf",
@@ -69,6 +70,11 @@ describe("内置预装资源真实 CDN（待审核）", () => {
       const resource = resources.find((item) => item.toolId === tool.toolId);
       expect(tool.target?.resourceId ?? null).toBe(resource?.resourceId ?? null);
     }
+    await browser.execute(async () => {
+      const api = (window as Window & { zcode?: IPlatformService }).zcode;
+      if (!api?.executePreinstalledToolsCommand) throw new Error("预装工具 API 未就绪");
+      await api.executePreinstalledToolsCommand({ type: "set-auto-install", enabled: true });
+    });
     await sendV4Prompt(
       "E2E_PREINSTALLED_BUILTIN_CHAT: Reply with E2E_PREINSTALLED_BUILTIN_CHAT_DONE.",
     );
@@ -76,6 +82,9 @@ describe("内置预装资源真实 CDN（待审核）", () => {
     await $('[data-testid="workspace-help-menu-trigger"]').click();
     await $('[data-testid="workspace-help-menu-preinstalled-tools"]').click();
     await $('[data-testid="preinstalled-tools-dialog"]').waitForDisplayed();
+    const autoInstallToggle = $('[data-testid="preinstalled-tools-auto-install"]');
+    await autoInstallToggle.waitForEnabled({ timeout: 10000 });
+    expect(await autoInstallToggle.getAttribute("aria-checked")).toBe("true");
     const recoveries: PreinstalledToolState[] = [];
     for (let attempt = 0; attempt < 2; attempt += 1) {
       let failed: PreinstalledToolState | undefined;

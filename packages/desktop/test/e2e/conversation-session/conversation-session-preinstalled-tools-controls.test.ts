@@ -145,6 +145,14 @@ describe("预装工具完整控制（待审核）", () => {
     this.timeout(360000);
     await prepareV4ConversationE2E();
     await openDialog();
+    // 默认关闭必须用有真实下载目标的夹具验证，不能只靠空 catalog 推断没有网络请求。
+    await waitStatus("not-installed");
+    expect(
+      await $('[data-testid="preinstalled-tools-auto-install"]').getAttribute("aria-checked"),
+    ).toBe("false");
+    expect((await fixtureStatus()).requests).toBe(0);
+    // 后续流程验证用户显式打开后的既有自动准备、取消和持久化行为。
+    await toggleAuto(true);
     await waitStatus("preparing");
     await $('[data-testid="preinstalled-tools-auto-install"]').execute((element) =>
       element.focus(),

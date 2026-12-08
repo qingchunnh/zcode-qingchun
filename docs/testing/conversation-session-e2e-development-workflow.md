@@ -112,7 +112,7 @@ DSYNC-18 使用中文 placeholder 填写子智能体、MCP、钩子和命令表�
 远控登录门禁的 HTTP fixture 对 `/api/v1/client/scenes` 返回空数组。场景接口不能复用
 配置接口的对象响应，否则草稿区域在进入登录门禁前崩溃，无法验证未登录和 401 的真实行为。
 
-内置预装资源接入后，普通 E2E 在 Electron 启动前显式注入五工具的空资源清单，避免与用例无关的自动下载。预装资源夹具随后覆盖该清单；`conversation-session-preinstalled-tools-builtin-cdn` 是真实 CDN 验收例外，必须清除清单和基址覆盖，使用随构建内置的资源。空清单候选验证注入的空资源清单，不再依赖生产清单为空。
+内置预装资源接入后，普通 E2E 在 Electron 启动前显式注入五工具的空资源清单，避免与用例无关的自动下载。预装资源夹具随后覆盖该清单；除验证默认关闭的 `controls` 外，下载类资源用例在 Electron 启动前显式写入 `preinstalledToolsAutoInstall: true`，不再依赖产品默认值。`conversation-session-preinstalled-tools-builtin-cdn` 是真实 CDN 验收例外，必须清除清单和基址覆盖，使用随构建内置的资源，并显式打开自动预装。空清单候选验证注入的空资源清单，不再依赖生产清单为空。
 
 ChromeDriver 必须自己以 `--port=0` 绑定端口，启动器从该子进程的就绪消息取得实际端口后再连接。
 不要先探测并释放空闲端口，再交给另一个进程绑定；2026-10-19 连续回放已出现驱动绑定失败、
