@@ -50,6 +50,11 @@ runtime / projection 必须提供 `inputVisibility="model-only"` 或等价维护
 turn actions 逐行消费 `row.actions`。任何带 action 的 assistant row 都必须渲染 action 入口；
 不得用 `lastFlowRow`、turn 内数组位置或“最后一条 assistant”规则再次隐藏 CLI 已授权动作。
 
+Assistant 轮尾操作栏不提供点赞、点踩入口。Desktop 与手机 Web 共用同一隐藏规则：两个现有按钮均以
+`display: none` 隐藏，不能只用透明度制造仍可聚焦或点击的不可见控件；live 与冷恢复后都不得显示。
+复制、fork、Hook 详情、时间及其他操作保持不变。反馈 row 字段、command、持久化、埋点、test ID 和
+原反馈处理逻辑保留，仅隐藏当前 UI 触发入口。
+
 ## Assistant Work History
 
 每个 product turn 先按 guided `userInput` 拆成 visual work segment，再在各 segment 内按以下规则拆分。该拆分只影响 UI 工作区，不创建新 `turnId` / `productTurnId`：

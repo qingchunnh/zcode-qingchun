@@ -18,7 +18,6 @@ import {
   TID_CONFIRM_DIALOG_CONFIRM,
   TID_CRON_CREATE_CARD,
   TID_CRON_CREATE_OPEN,
-  TID_V4_FEEDBACK_DISLIKE,
   TID_V4_FORK,
 } from "@zcode/shared/test-ids";
 import {
@@ -345,7 +344,6 @@ async function hasVisibleTestId(currentTestId: string): Promise<boolean> {
 
 interface ForkTailOrderSnapshot {
   cardTestId: string | null;
-  dislikeTestId: string | null;
   forkActionTestId: string | null;
   boundaryRowId: string | null;
   ordered: boolean;
@@ -376,12 +374,11 @@ async function waitForForkTailOrder(): Promise<void> {
 /** 读取派生 child 中 CronCreate 所在 turn 的关键节点顺序。 */
 async function readForkTailOrder(): Promise<ForkTailOrderSnapshot> {
   return browser.execute(
-    (cardTid, dislikePrefix, forkPrefix) => {
+    (cardTid, forkPrefix) => {
       const card = Array.from(document.querySelectorAll<HTMLElement>("[data-testid]")).find(
         (item) => item.dataset.testid === cardTid,
       );
       const turn = card?.closest<HTMLElement>("[data-turn-id]");
-      const dislike = turn?.querySelector<HTMLElement>(`[data-testid^="${dislikePrefix}-"]`);
       const forkAction = turn?.querySelector<HTMLElement>(`[data-testid^="${forkPrefix}-"]`);
       const boundary = turn?.querySelector<HTMLElement>(
         '[data-row-kind="timelineMarker"][data-marker-type="forkNotice"]',
@@ -394,17 +391,12 @@ async function readForkTailOrder(): Promise<ForkTailOrderSnapshot> {
         );
       return {
         cardTestId: card?.dataset.testid ?? null,
-        dislikeTestId: dislike?.dataset.testid ?? null,
         forkActionTestId: forkAction?.dataset.testid ?? null,
         boundaryRowId: boundary?.dataset.rowId ?? null,
-        ordered:
-          isBefore(card, dislike) &&
-          isBefore(dislike, forkAction) &&
-          isBefore(forkAction, boundary),
+        ordered: isBefore(card, forkAction) && isBefore(forkAction, boundary),
       };
     },
     TID_CRON_CREATE_CARD,
-    TID_V4_FEEDBACK_DISLIKE,
     TID_V4_FORK,
   );
 }

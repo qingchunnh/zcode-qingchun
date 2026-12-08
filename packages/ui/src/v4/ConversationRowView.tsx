@@ -1487,6 +1487,7 @@ export const ConversationAssistantTextActions = memo(function ConversationAssist
         label={copyLabel}
         tooltip={resolveTooltip(copyLabel)}
       />
+      {/* 赞/踩入口使用 display: none 隐藏，其他消息操作保持不变。 */}
       {entityId && onFeedbackChange ? (
         <>
           <MessageAction
@@ -1495,7 +1496,7 @@ export const ConversationAssistantTextActions = memo(function ConversationAssist
             label={likeLabel}
             tooltip={resolveTooltip(likeLabel)}
             data-testid={testId(TID_V4_FEEDBACK_LIKE, String(rowId))}
-            className={localFeedback === "like" ? "!bg-success/10" : undefined}
+            className={localFeedback === "like" ? "hidden !bg-success/10" : "hidden"}
             onClick={() => handleFeedback("like")}
           >
             <span
@@ -1513,7 +1514,7 @@ export const ConversationAssistantTextActions = memo(function ConversationAssist
             label={dislikeLabel}
             tooltip={resolveTooltip(dislikeLabel)}
             data-testid={testId(TID_V4_FEEDBACK_DISLIKE, String(rowId))}
-            className={localFeedback === "dislike" ? "!bg-warning/10" : undefined}
+            className={localFeedback === "dislike" ? "hidden !bg-warning/10" : "hidden"}
             onClick={() => handleFeedback("dislike")}
           >
             <span

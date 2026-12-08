@@ -52,7 +52,7 @@ ARMS：
 
 对话业务入口：
 
-- assistant feedback 的 like、dislike、toggle none、失败回滚和重开持久化。
+- assistant feedback 的 like、dislike、toggle none、失败回滚和重开持久化（历史/合成遥测场景；2026-12-08 起当前 UI 赞/踩入口均为 `display: none`）。
 - session quota banner 的展示、dismiss、提交 guard、entitlement refresh 和打开已有 Upgrade 面板。
 - 官方版本安全校验在模型调用内的有界恢复（仅官方版本适用）。
 

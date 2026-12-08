@@ -8,6 +8,7 @@ import { chromium } from "playwright-core";
 import {
   TID_CHAT_ASSISTANT_HISTORY_TRIGGER,
   TID_TASK_ITEM,
+  TID_V4_FEEDBACK_DISLIKE,
   TID_V4_FEEDBACK_LIKE,
   TID_V4_TIMELINE,
   testId,
@@ -161,7 +162,7 @@ describe("I76 assistant block order", () => {
     await expectEachRequestAppends("E2E_BO_S1 go");
   });
 
-  it("keeps finished blocks on stop, feedback on the last row, the first text in search, and the order on the phone", async function () {
+  it("keeps finished blocks on stop, hides feedback actions, finds the first text in search, and preserves phone order", async function () {
     this.timeout(600_000);
     await prepareV4ConversationE2E();
 
@@ -182,8 +183,8 @@ describe("I76 assistant block order", () => {
     await waitForV4Pane((state) => !state.canStop, "反馈轮次未结束");
     const liveRows = await readRows(SF_ROW_MARKERS);
     expectSfRowOrder(liveRows);
-    // 反馈按钮只在轮尾行；这条消息有两行文字，轮尾是文字 Q 所在行。
-    await clickFeedbackLike(liveRows, "E2E_BO_FB_TEXT_Q");
+    // 直接检查 display，避免父操作栏透明造成误判。
+    await expectFeedbackActionsHidden(liveRows, "E2E_BO_FB_TEXT_Q");
 
     await sendV4Prompt("E2E_BO_SF_FOLLOW_LIVE 冷恢复前续发。");
     await waitForV4TimelineContaining("E2E_BO_SF_FOLLOW_LIVE_DONE", 60_000);
@@ -193,8 +194,8 @@ describe("I76 assistant block order", () => {
     await waitForV4TimelineContaining("E2E_BO_SF_FOLLOW_LIVE_DONE", COLD_RESTORE_TIMEOUT_MS);
     const coldRows = await readRows(SF_ROW_MARKERS);
     expectSfRowOrder(coldRows);
-    // 反馈写在消息最后一个文字行；冷恢复读取同一行，按钮仍是按下状态。
-    expect(await feedbackLikePressed(coldRows, "E2E_BO_FB_TEXT_Q")).toBe(true);
+    // 冷恢复沿用同一共享操作栏，两个反馈入口仍必须保持 display: none。
+    await expectFeedbackActionsHidden(coldRows, "E2E_BO_FB_TEXT_Q");
 
     await sendV4Prompt("E2E_BO_SF_FOLLOW_COLD 冷恢复后续发。");
     await waitForV4TimelineContaining("E2E_BO_SF_FOLLOW_COLD_DONE", 60_000);
@@ -483,29 +484,14 @@ async function rowIdOf(rows: Rows, marker: string): Promise<string> {
   return rowId;
 }
 
-async function clickFeedbackLike(rows: Rows, marker: string) {
-  const button = await $(
-    `[data-testid="${testId(TID_V4_FEEDBACK_LIKE, await rowIdOf(rows, marker))}"]`,
-  );
-  // 修复原因：展开过程区后轮尾行可能停在输入框下方；moveTo 自带的滚动在 Electron 下不可用
-  // （Browser.getWindowForTarget 不支持），点击会落到输入框的模式按钮上。先用页面滚动把按钮
-  // 放到视口中间，等它不被遮挡再点。
-  await browser.execute((element) => element.scrollIntoView({ block: "center" }), button);
-  await button.moveTo();
-  await button.waitForClickable({ timeout: 10_000 });
-  await button.click();
-  await browser.waitUntil(async () => (await button.getAttribute("aria-pressed")) === "true", {
-    timeout: 10_000,
-    timeoutMsg: "点击后反馈按钮没有按下",
-  });
-}
-
-async function feedbackLikePressed(rows: Rows, marker: string): Promise<boolean> {
-  const button = await $(
-    `[data-testid="${testId(TID_V4_FEEDBACK_LIKE, await rowIdOf(rows, marker))}"]`,
-  );
-  await button.waitForExist({ timeout: 10_000 });
-  return (await button.getAttribute("aria-pressed")) === "true";
+async function expectFeedbackActionsHidden(rows: Rows, marker: string) {
+  const rowId = await rowIdOf(rows, marker);
+  for (const feedbackTestId of [TID_V4_FEEDBACK_LIKE, TID_V4_FEEDBACK_DISLIKE] as const) {
+    const button = await $(`[data-testid="${testId(feedbackTestId, rowId)}"]`);
+    await button.waitForExist({ timeout: 10_000 });
+    // 不断言 isDisplayed：轮尾操作栏未 hover 时整体透明，可能把未隐藏的按钮误判为不可见。
+    expect((await button.getCSSProperty("display")).value).toBe("none");
+  }
 }
 
 async function expectTaskSearchFinds(query: string, sessionId: string) {

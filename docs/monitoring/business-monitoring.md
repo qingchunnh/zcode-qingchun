@@ -277,6 +277,9 @@ provider、或成功后的初始化开始向外抛错时才会报出，届时要
 
 ### 点赞点踩关联到轮：`assistant_message_feedback.source_message_id`（2026-11-18）
 
+> 2026-12-08 Desktop 与手机 Web 已将赞/踩按钮以 `display: none` 隐藏，UI 不再提供触发入口。
+> 本节保留原埋点口径和历史验证证据，用于理解既有反馈逻辑与历史数据。
+
 `assistant_message_feedback` 的 `message_id` 是被评价的 assistant 行 entityId，和 `send_btn` / `message_completion` /
 `agent_step` 用的 `message_id`（发起该轮的命令 ID）不是一套，数据侧只能按 `talk_id` 加时间就近匹配，点踩没法按模型、
 版本、工具失败拆。现在 `eventExtraDetail` 增加 `source_message_id`：
@@ -285,15 +288,16 @@ provider、或成功后的初始化开始向外抛错时才会报出，届时要
 | --- | --- |
 | `source_message_id` | 被评价回复所在轮的轮头 `sourceCommandId`（CLI 取 `intent.sourceCommandId ?? inputId`）。普通发送是发送命令 ID，编辑重发是新命令 ID（`send_type=edit` 那一轮），E2E 实测：普通轮与 `send_btn`、`message_completion`、工具 `agent_step` 同值；编辑重发轮的 fixture 只回文本，实测了 `send_btn`、`message_completion`，工具 `agent_step` 未覆盖。后台 / 定时 / 闲时 / 排队后立即发送的轮，completion 取的是 `inputId`，两者是否总相等未逐一验证，不得假设必然能关联。轮头没有命令归因时（旧快照）为空串 |
 
-- 反馈按钮只在轮尾操作栏出现（每轮一处），取的是轮头而不是轮内的引导输入：引导不另起轮，该轮的 completion 也挂在轮头命令上。
+- 隐藏前反馈按钮只在轮尾操作栏出现（每轮一处），取的是轮头而不是轮内的引导输入：引导不另起轮，该轮的 completion 也挂在轮头命令上；当前两个按钮均为 `display: none`，不再提供 UI 触发入口。
 - `message_id`、`reaction`（`like` / `dislike` / `none`）不变；取消反馈（`none`）同样带 `source_message_id`。
 - 消费方把「字段非空」与「关联命中」分开统计（dp：`feedback.source_empty_share`、`feedback.linked_share`），扩大保证范围前逐入口核对最终 payload。
 - 手机远控不装 reporter，这条事件仍只从桌面发出。
 
 实现：`ConversationTurnGroup.tsx` 把 `unit.header?.sourceCommandId` 传给 `ConversationAssistantTextActions`，在
-`ConversationRowView.tsx` 的 `handleFeedback` 上报。桌面 E2E：`conversation-session-v4-rewind-files` PV4-21（原回复的
+`ConversationRowView.tsx` 的 `handleFeedback` 上报。历史桌面 E2E：`conversation-session-v4-rewind-files` PV4-21（原回复的
 `source_message_id` 同时命中普通发送轮的 `send_btn`、`message_completion` 与 Read、Write 两个工具 `agent_step`（按 `tool_call_id` 核对）；编辑重发后新回复的点赞与取消
-都等于编辑重发轮的 `send_btn` / `message_completion`）。
+都等于编辑重发轮的 `send_btn` / `message_completion`）。2026-12-08 隐藏入口后，该 spec 已移除 UI 反馈步骤，
+上述内容仅作为历史证据。
 
 ### `message_completion`
 

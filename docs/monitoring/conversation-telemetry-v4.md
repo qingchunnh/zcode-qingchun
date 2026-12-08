@@ -360,7 +360,9 @@ V4 提供 `setAssistantFeedback` CAS command：
 }
 ```
 
-CLI 更新 assistant row 并持久化。UI 乐观更新、command 失败时回滚；点击时仍立即上报旧格式：
+CLI 更新 assistant row 并持久化。2026-12-08 起，Desktop 与手机 Web 的赞/踩按钮统一以
+`display: none` 隐藏，当前 UI 不再提供反馈触发入口。原有乐观更新、失败回滚、点击上报、command
+和持久化代码仍保留；以下事件格式用于解释保留实现与历史数据，不再声称当前 UI 会产生新的按钮点击事件：
 
 ```ts
 {
@@ -377,8 +379,9 @@ CLI 更新 assistant row 并持久化。UI 乐观更新、command 失败时回�
 
 相同 reaction 再点一次写 `null` 并上报 `none`（同样带 `source_message_id`）。`message_id` 仍是 assistant 行
 entityId，关联到轮靠 `source_message_id`。completion 的 `message_id` 取 `inputId`，与轮头来源不同：已验证同值的
-只有普通发送与编辑重发（E2E PV4-21：普通轮核对 `send_btn`、`message_completion` 与 Read / Write 两个工具
-`agent_step`；编辑重发轮的 fixture 只回文本，核对 `send_btn`、`message_completion` 与取消反馈），其余轮类型
+只有普通发送与编辑重发（历史 E2E PV4-21：普通轮核对 `send_btn`、`message_completion` 与 Read / Write 两个工具
+`agent_step`；编辑重发轮的 fixture 只回文本，核对 `send_btn`、`message_completion` 与取消反馈；2026-12-08
+隐藏入口后，该 spec 已移除 UI 反馈步骤），其余轮类型
 未逐一验证，消费方不得假设必然能关联，「字段非空」与「关联命中」要分开统计。详见
 [业务质量监控](./business-monitoring.md)「点赞点踩关联到轮」。
 
