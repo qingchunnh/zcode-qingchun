@@ -73,10 +73,10 @@ jobs:
           - runner: macos-latest
             target-os: mac
             target-arch: arm64
-          - runner: windows-latest
+          - runner: windows-2022
             target-os: win
             target-arch: x64
-          - runner: windows-latest
+          - runner: windows-2022
             target-os: win
             target-arch: arm64
           - runner: ubuntu-latest
