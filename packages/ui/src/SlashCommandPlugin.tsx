@@ -189,7 +189,7 @@ export function SlashCommandPlugin({
     const recoveryNames = new Set(
       appCommands?.filter((command) => command.recovery).map((command) => command.value),
     );
-    const cliSuggestions = buildSlashSuggestions(commands).filter(
+    const cliSuggestions = buildSlashSuggestions(commands, intl).filter(
       (item) => !excluded.has(item.value) && !recoveryNames.has(item.value),
     );
     // App 层命令追加在 CLI catalog 之后展示；CLI 已提供同名命令时以 CLI 为准，避免遮蔽。
@@ -198,7 +198,7 @@ export function SlashCommandPlugin({
       (item) => !cliValues.has(item.value) && !excluded.has(item.value),
     );
     return [...cliSuggestions, ...appSuggestions];
-  }, [appCommands, commands, excludedCommandNames]);
+  }, [appCommands, commands, excludedCommandNames, intl]);
   const subagentSuggestions = useMemo(() => buildSubagentSuggestions(agents), [agents]);
   const skillSuggestions = useMemo(
     () =>

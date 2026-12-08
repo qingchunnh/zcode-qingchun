@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { TID_CHAT_ATTACHMENT_BUTTON, TID_V4_COMPOSER_INPUT } from "@zcode/shared/test-ids";
-import { clearAppData, setInputValueByTestIdDom } from "#e2e/helpers/desktop-app";
+import { clearAppData, pinE2ELocale, setInputValueByTestIdDom } from "#e2e/helpers/desktop-app";
 import {
   getV4ComposerText,
   getV4SlashOptionIds,
@@ -9,6 +9,13 @@ import {
 } from "#e2e/helpers/v4-conversation";
 
 const panel = '[data-trigger="+"]';
+const EXPECTED_BUILTIN_SLASH_DESCRIPTIONS = {
+  goal: "查看或设置当前会话目标",
+  workflow: "为任务设计并启动动态工作流",
+  compact: "压缩当前会话，可附加总结指令",
+  init: "创建或更新工作区 AGENTS.md 指令",
+} as const;
+
 async function openMenu() {
   await $(`[data-testid="${TID_CHAT_ATTACHMENT_BUTTON}"]`).click();
   await $(panel).waitForDisplayed();
@@ -21,6 +28,8 @@ async function clearDraft(text = "") {
 describe("PLUS composer context menu", () => {
   before(async () => {
     await prepareV4ConversationE2E();
+    // 本用例断言内置命令中文描述，不能依赖 runner 的宿主语言。
+    await pinE2ELocale("zh-CN");
   });
   afterEach(async () => {
     const capturePath = process.env.E2E_PROVIDER_CAPTURE_PATH?.trim();
@@ -49,13 +58,18 @@ describe("PLUS composer context menu", () => {
     );
   });
 
-  it("PLUS05 offers Workflow after Goal in an empty draft and keeps it at the message start", async () => {
+  it("PLUS05 localizes builtin descriptions and offers Workflow after Goal in an empty draft", async () => {
     // 先等 CLI catalog（含内置命令 /workflow）送达，并断言 `/` 面板里 workflow 紧随 goal；
     // + 菜单在打开瞬间快照 catalog，必须在 catalog 就绪后再打开。
     await clearDraft("/");
     await waitForV4SlashOption("slash:workflow");
     const slashIds = await getV4SlashOptionIds();
     expect(slashIds.indexOf("slash:workflow")).toBe(slashIds.indexOf("slash:goal") + 1);
+    for (const [commandName, description] of Object.entries(EXPECTED_BUILTIN_SLASH_DESCRIPTIONS)) {
+      const option = $(`[data-trigger="/"] [data-option-id="slash:${commandName}"]`);
+      await option.waitForDisplayed();
+      expect(await option.getText()).toContain(description);
+    }
     await clearDraft();
     await openMenu();
     const workflow = `${panel} [data-option-id="add-workflow"]`;

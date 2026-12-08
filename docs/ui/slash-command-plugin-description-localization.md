@@ -6,20 +6,22 @@
 
 ## 目标
 
-- 中文 UI 中，内置 `/compact`、`/goal` 的描述必须显示中文。
+- 中文 UI 中，`/` 面板当前提供的内置 `/goal`、`/workflow`、`/compact`、`/init` 描述必须显示中文。
 - 官方插件附带的 command frontmatter `description` 必须是中文。
 - 官方插件附带的 skill frontmatter `description` 必须是中文。
 - 官方插件附带的 MCP tool `title`、`description` 和参数 `describe(...)` 必须是中文，避免工具列表继续出现英文说明。
 
 ## 边界
 
-- 用户自定义 command、用户/工作区 skill、第三方插件的原始描述不自动翻译，继续展示作者提供的文案。
-- 内置 command 仍保留协议层的兼容字段；UI 展示时按当前 locale 覆盖稳定内置命令的描述。
+- 用户自定义 command、用户/工作区 skill、第三方插件的原始描述不自动翻译，继续展示作者提供的文案；`source: "custom"` 的命令即使与内置命令同名也不套用内置翻译。
+- 内置 command 仍保留协议层的兼容字段；UI 展示时按当前 locale 覆盖稳定内置命令的描述，命令名、`inputHint` 和协议载荷不变。旧协议未提供 `source` 时按既有兼容规则视为内置命令。
+- 内置命令描述由 UI 语言包维护；当前只补中文，英文沿用协议目录原文，其他语言没有专用翻译时按现有语言包回退规则显示英文。
 - 官方插件当前没有 per-locale manifest/frontmatter 协议，因此官方资源的展示描述直接写为中文。
 
 ## 验收
 
-- 中文 `/` 面板中 `/compact` 和 `/goal` 不再显示英文描述。
+- 中文 `/` 面板中 `/goal`、`/workflow`、`/compact`、`/init` 均显示对应中文描述，不再显示英文协议摘要；自定义命令描述保持原文。
+- Electron 验收复用 `conversation-session-plus-menu.test.ts` 的 PLUS05：固定 `zh-CN`，在同一真实 CLI catalog 面板中断言四条内置命令描述。
 - 官方插件的 `android-dev`、`ios-dev`、`control-browser`、`docx`、`pdf`、`skill-creator` 技能描述为中文。
 - 官方插件 `android-dev`、`ios-dev` command 描述为中文。
 - Android Emulator 和 iOS Simulator MCP 工具标题、说明、参数说明为中文。

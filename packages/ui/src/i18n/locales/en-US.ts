@@ -8027,6 +8027,11 @@ const enUS: Record<string, string> = {
   "chat.slash.title": "Commands and capabilities",
   "chat.slash.searchHint": "Type to search commands, skills, or agents",
   "chat.slash.app.side.description": "Open a new side conversation",
+  // CLI 内置命令描述只在 UI 展示层本地化，协议 summary/inputHint 保持原文。
+  "chat.slash.builtin.goal.description": "Show or set the current session goal.",
+  "chat.slash.builtin.workflow.description": "Design and launch a dynamic workflow for a task.",
+  "chat.slash.builtin.compact.description": "Compact the current conversation with optional instructions.",
+  "chat.slash.builtin.init.description": "Create or update workspace AGENTS.md instructions.",
   "chat.slash.commands.title": "Commands",
   "chat.slash.skills.title": "Skills",
   "chat.slash.skills.empty": "No matching skills",

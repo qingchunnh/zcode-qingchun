@@ -3,6 +3,7 @@
  */
 import { $getRoot, $getSelection, $isRangeSelection, $isTextNode } from "lexical";
 import type { AgentSummary, Locale, SkillSummary, ZCodeSlashCommand } from "@zcode/shared";
+import type { IntlInstance } from "@/i18n/IntlProvider.js";
 import type { MentionItem } from "@/mentions/mentionTypes.js";
 import { mapSubagentsToMentionItemsForTest } from "@/mentions/providers/subagentsMentionProvider.js";
 import { mapSkillsToMentionItemsForTest } from "@/mentions/providers/skillsMentionProvider.js";
@@ -90,7 +91,17 @@ export function normalizeSlashCommandValue(name: string): string {
   return name.trim().replace(/^\/+/, "");
 }
 
-export function buildSlashSuggestions(commands: ZCodeSlashCommand[]): PromptInputSuggestionItem[] {
+const BUILTIN_SLASH_COMMAND_DESCRIPTION_MESSAGE_IDS: Readonly<Record<string, string>> = {
+  goal: "chat.slash.builtin.goal.description",
+  workflow: "chat.slash.builtin.workflow.description",
+  compact: "chat.slash.builtin.compact.description",
+  init: "chat.slash.builtin.init.description",
+};
+
+export function buildSlashSuggestions(
+  commands: ZCodeSlashCommand[],
+  intl: IntlInstance,
+): PromptInputSuggestionItem[] {
   return commands.flatMap((command) => {
     const value = normalizeSlashCommandValue(command.name);
     // Plan 是 Composer 本地操作。旧 Agent 仍可能广播同名命令，不能让它重新
@@ -98,14 +109,30 @@ export function buildSlashSuggestions(commands: ZCodeSlashCommand[]): PromptInpu
     if (!value || value.toLowerCase() === "plan") {
       return [];
     }
+    // 协议继续承载英文兼容文案，UI 只覆盖稳定内置命令；旧协议缺少 source 时按内置处理。
+    const descriptionMessageId =
+      command.source === "custom"
+        ? undefined
+        : BUILTIN_SLASH_COMMAND_DESCRIPTION_MESSAGE_IDS[value.toLowerCase()];
+    const description = descriptionMessageId
+      ? intl.formatMessage({ id: descriptionMessageId })
+      : command.description;
     return [
       {
         id: `slash:${value}`,
         trigger: "/",
         value,
         label: command.inputHint?.trim() || `/${value}`,
-        description: command.description,
-        keywords: [...new Set([value, command.name, command.description, command.inputHint ?? ""])],
+        description,
+        keywords: [
+          ...new Set([
+            value,
+            command.name,
+            command.description,
+            description,
+            command.inputHint ?? "",
+          ]),
+        ],
       },
     ];
   });

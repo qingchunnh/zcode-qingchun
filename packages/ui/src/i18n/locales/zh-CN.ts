@@ -7590,6 +7590,11 @@ const zhCN: Record<string, string> = {
   "chat.slash.title": "命令与能力",
   "chat.slash.searchHint": "输入内容以搜索命令、技能或子智能体",
   "chat.slash.app.side.description": "新建并打开一个辅助对话",
+  // CLI 内置命令描述只在 UI 展示层本地化，协议 summary/inputHint 保持原文。
+  "chat.slash.builtin.goal.description": "查看或设置当前会话目标",
+  "chat.slash.builtin.workflow.description": "为任务设计并启动动态工作流",
+  "chat.slash.builtin.compact.description": "压缩当前会话，可附加总结指令",
+  "chat.slash.builtin.init.description": "创建或更新工作区 AGENTS.md 指令",
   "chat.slash.commands.title": "命令",
   "chat.slash.skills.title": "技能",
   "chat.slash.skills.empty": "没有匹配的技能",
