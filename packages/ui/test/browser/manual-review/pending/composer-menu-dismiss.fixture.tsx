@@ -49,7 +49,7 @@ function Composer() {
           providerLabel: "Provider",
           modelsLabel: params.get("locale") === "zh-CN" ? "模型" : "Models",
           effortLabel: "Effort",
-          effortPlaceholderLabel: "Select reasoning level",
+          effortPlaceholderLabel: "Select reasoning effort",
           selectModelLabel: "Select model",
           levels: [
             { value: "low", label: "Low" },

@@ -58,7 +58,7 @@ function Fixture() {
                     {long ? "Long model name ".repeat(12) : chinese ? "模型" : "Model"}
                   </span>
                   <span className="group-data-[composer-compact=true]/control:hidden">
-                    {chinese ? "高" : "High"}
+                    High
                   </span>
                 </Button>
               </DropdownMenuTrigger>

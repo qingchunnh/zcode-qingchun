@@ -14,7 +14,7 @@
   - 桌面宽度展示当前阶梯文案；窄屏沿用工具栏的 `labelVisibilityClassName` 收起文字，保证手机 Web 不挤压输入框。
   - 竖向阶梯进度条只在 composer 的 `sm` 到 `xl` 区间显示：小于 `sm` 的超窄宽度隐藏进度条，仅保留脑图标；达到 `xl` 后进度条随当前阶梯文案出现而隐藏。
   - V4 composer 在小于 `xl` 的窄宽度隐藏下拉箭头，但保留脑图标和上述阶梯条响应规则；继续缩到 `sm` 以下时，trigger 收敛为正方形图标按钮。达到 `xl` 后恢复箭头。
-  - tooltip 会根据当前阶梯文案是否显示在按钮里切换：文案可见时显示功能名，英文为 `Thought Level`、中文为“思考级别”；文案因输入框变窄被收起时，tooltip 标题改为当前阶梯文案。
+  - tooltip 会根据当前阶梯文案是否显示在按钮里切换：文案可见时显示功能名，英文为 `Reasoning effort`、中文为“推理强度”；文案因输入框变窄被收起时，tooltip 标题改为当前阶梯文案。
   - 默认点击展开 select 菜单；恢复 `cycle` 模式后点击只循环切换阶梯，不主动弹出 tooltip。
   - `Ctrl+T` 始终保留快速切换语义，按当前展示顺序直接切到下一个 thought level，不打开 select 菜单。
   - `aria-label` 继续使用当前阶梯文案，方便读屏直接读出当前值。
@@ -23,19 +23,21 @@
 
 模型配置提供可选档位及其顺序。控件只做展示投影，不凭 value 或 name 重新排序；下拉菜单、点击循环和 `Ctrl+T` 使用同一配置顺序，末项循环到首项。配置按低到高声明 minimal 在 low 前、ultra 在 max 后；开启是开关语义，不固定插入高与极高之间。
 
-| 原始 value                                                         | 中文 | 英文       |
-| ------------------------------------------------------------------ | ---- | ---------- |
-| disabled / false / no / none / nothink / no-think / no_think / off | 关闭 | Off        |
-| enable / enabled / on / true                                       | 开启 | On         |
-| minimal                                                            | 极低 | Minimal    |
-| low                                                                | 低   | Low        |
-| medium                                                             | 中   | Medium     |
-| high                                                               | 高   | High       |
-| xhigh / extra-high / extra_high                                    | 极高 | Extra high |
-| max                                                                | 最高 | Max        |
-| ultra                                                              | 极致 | Ultra      |
+| 原始 value                                                         | 中文    | 英文    |
+| ------------------------------------------------------------------ | ------- | ------- |
+| disabled / false / no / none / nothink / no-think / no_think / off | 关闭    | Off     |
+| enable / enabled / on / true                                       | 开启    | On      |
+| minimal                                                            | Minimal | Minimal |
+| low                                                                | Low     | Low     |
+| medium                                                             | Medium  | Medium  |
+| high                                                               | High    | High    |
+| xhigh / extra-high / extra_high                                    | XHigh   | XHigh   |
+| max                                                                | Max     | Max     |
+| ultra                                                              | Ultra   | Ultra   |
 
-文案匹配对 value 去首尾空格并转小写；选中与提交保留原始 value，不合并同名选项。extra-high／extra_high 为保留别名，不额外扩充其他拼写。
+文案匹配对 value 去首尾空格并转小写；选中与提交保留原始 value，不合并同名选项。extra-high／extra_high 为保留别名，不额外扩充其他拼写。中文界面的强度档位直接显示原始英文参数名，关闭／开启仍使用本地化文案；闲时任务编辑器的 `offPeak.thought.max/high/low` 同样显示 `Max`、`High`、`Low`。
+
+相关错误提示同步使用“推理强度”：`reasoning-level-missing` 显示 `No reasoning effort selected / 未选择推理强度`，`reasoning-level-not-supported` 显示 `Reasoning effort unsupported / 不支持所选推理强度`；其他提示使用“请先选择模型，再设置推理强度”和“Automation 模型选择不可用，请重新选择模型与推理强度”。稳定错误码、`reasoning-level-*` 原因标识与内部字段名不变。
 
 light、shallow、balanced、default、normal、standard、deep、maximum、very-high、very_high 取消固定归类，和其他未知值一样显示来源提供的 name，仍可选择。不按 name 猜强度或是否关闭，不自动新增档位或改写配置。
 

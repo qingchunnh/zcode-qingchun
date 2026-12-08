@@ -108,7 +108,7 @@ export function zcodeSessionSettingsToZCodeConfigOptions(
         : undefined;
     configOptions.push({
       id: THOUGHT_LEVEL_CONFIG_ID,
-      name: "Thought Level",
+      name: "Reasoning Effort",
       category: THOUGHT_LEVEL_CONFIG_CATEGORY,
       type: "select",
       currentValue:

@@ -20,6 +20,8 @@ SendMessage 的 summary 改为可选、超长截断；Agent 描述的后台一�
 （ZCode 默认前台运行，后台说明只写这一行）。tools 段升级后缓存失效一次；细节见 07-subagent.md。
 后台 agent 终态通知的文本与 `originMeta.subagentResult` 结构化结果见 07-subagent.md；App 不解析 summary 文本，
 Agent 卡片的“执行失败”hover 仍只显示原文；只影响新产生的通知，已发送的历史不改写。
+Agent 选型错误的展示文本统一使用 `reasoning effort` / “推理强度”；稳定 `selectionIssue` 与 `reason` 标识不变，
+只影响新产生的错误，历史结果不改写。细节见 07-subagent.md。
 
 - 胶囊单项停止 Agent：模型可见 `Agent`/`TaskStop` schema 不变；runner 在子任务启动事件中
   提供真实 task 与本次执行身份，V4 `subagents.running.stopControl` 只投影当前 runtime 可操作

@@ -15,7 +15,7 @@ export async function resolveAutomationSubmissionModelSelection(params: {
   if (selection) {
     const view = await params.modelSelectionService.getView({ selection });
     if (view.selectionIssue || !view.effectiveSelection?.options?.reasoningLevel) {
-      throw new Error("Automation 模型选择不可用，请重新选择模型与思考档位");
+      throw new Error("Automation 模型选择不可用，请重新选择模型与推理强度");
     }
     return view.effectiveSelection;
   }

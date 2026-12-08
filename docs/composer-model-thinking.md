@@ -114,10 +114,10 @@ Provider / Effort 操作 → 原有选择链路 → 菜单保持打开
 档位为空：已选模型，模型的档位列表已知，当前档位不在列表里。
 
 - 按钮：原「—」改为 Lucide `InfoIcon`（`size-3.5`，`aria-hidden`，`text-icon-blue`）。`text-icon-blue`（`--color-icon-blue`）与自主模式（guarded）权限按钮同一语义 token，深浅主题由 token 决定。按钮收起态（只剩模型名，或只剩模型图标）中，图标和原来的档位文字一样收起，竖条仍显示空槽。档位列表未就绪（目录首次加载）时不显示图标，也不显示横线。
-- 弹层标题行：档位为空或浏览其他分组时，原「—」改为占位文案「选择思考档位」，颜色 `text-icon-blue`。值区 `min-w-0 truncate`，长文案单行截断，悬停显示完整文字（`title`）；标题和快捷键键帽不收缩，弹层宽度不变（`w-72`）。
+- 弹层标题行：档位为空或浏览其他分组时，原「—」改为占位文案「选择推理强度」，颜色 `text-icon-blue`。值区 `min-w-0 truncate`，长文案单行截断，悬停显示完整文字（`title`）；标题和快捷键键帽不收缩，弹层宽度不变（`w-72`）。
 - 滑杆：档位为空或浏览其他分组时不渲染白色滑块，轨道和圆点保持未填充。原生 range 保留，点击、拖拽、按键松开才提交的规则不变，点哪格选哪格（包括首格）。选中后滑块照常出现，按钮图标消失。
 - 无障碍：滑杆 `aria-valuetext` 用占位文案；已选模型但档位为空时，按钮无障碍名称拼接占位文案。不另加悬停提示，按钮原有「选择模型」Tooltip 不变。
-- 多语言：复用 `chat.toolbar.thoughtLevel.placeholder`，不新增 key（zh-CN 选择思考档位 / en-US Select reasoning level / ja-JP 推論レベルを選択 / ko-KR 추론 수준 선택 / ru-RU Выберите уровень рассуждения）。俄文最长，用它验证截断。Effort 标题 `chat.toolbar.combined.effort` 不变。
+- 多语言：复用 `chat.toolbar.thoughtLevel.placeholder`，不新增 key（zh-CN 选择推理强度 / en-US Select reasoning effort / ja-JP 推論レベルを選択 / ko-KR 추론 수준 선택 / ru-RU Выберите уровень рассуждения）。俄文最长，用它验证截断。`chat.toolbar.combined.effort` 在中文界面同步显示「推理强度」，英文仍为 `Effort`。
 - 桌面和手机 `/remote` 共用 `packages/ui` 组件，一起生效。
 
 验收用例：`packages/desktop/test/e2e/conversation-session/composer/manual-review/pending/conversation-session-composer-empty-reasoning-level.test.ts`（ERL-01–03，见 case catalog）；已有任务冷恢复留空由 `conversation-session-unbound-resume.test.ts` 断言。连接切换后 Effort 显示有效档位，由 CTP-22/32 断言 Effort 值区没有 `data-composer-thought-empty`（原断言「不含 —」在新样式下恒为真，2026-11-24 改）。

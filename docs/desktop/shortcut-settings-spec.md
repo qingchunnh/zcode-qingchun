@@ -333,7 +333,7 @@ false 且 `enterSubmits` 为真时会走默认发送——为使"Ctrl+Enter 党"
 
 ### 12.6 composer 工具条热键转正为可配置命令
 
-原固定热键 Ctrl+M（打开模型菜单）/ Ctrl+Shift+M（切换会话模式）/ Ctrl+T（切换思考深度）
+原固定热键 Ctrl+M（打开模型菜单）/ Ctrl+Shift+M（切换会话模式）/ Ctrl+T（切换推理强度）
 由 `v4/composer/toolbarShortcuts.ts` 的 window capture 监听固定消费、不读生效表（CR-06 曾
 以保留黑名单拦截）。现转正为命令表命令：
 
@@ -341,7 +341,7 @@ false 且 `enterSubmits` 为真时会走默认发送——为使"Ctrl+Enter 党"
 | ------------------- | -------------- | ------------ |
 | `openModelMenu`     | `Ctrl+m`       | 打开模型菜单 |
 | `cycleSessionMode`  | `Ctrl+Shift+m` | 切换会话模式 |
-| `cycleThoughtLevel` | `Ctrl+t`       | 切换思考深度 |
+| `cycleThoughtLevel` | `Ctrl+t`       | 切换推理强度 |
 
 - **显式 Ctrl 修饰**（非 CmdOrCtrl）：三端语义一致为 Ctrl 键（mac 上也是 Ctrl），
   与旧 `matchesCtrlShortcut` 系列的修饰精确匹配语义等价，默认行为零变化。

@@ -102,13 +102,13 @@ export function registerProviderPresentationCases(getEnvironment) {
           .locator('[data-slot="tooltip-content"]')
           .filter({ hasText: "reasoning-level-missing" });
         await detail.waitFor();
-        assert.match(await detail.innerText(), /未选择思考档位/);
+        assert.match(await detail.innerText(), /未选择推理强度/);
         // Radix 还生成一份 aria 隐藏描述，点击实际展示的复制按钮。
         await detail.locator('button:not([role="tooltip"] button)').click();
         const copied = await page.evaluate(() => navigator.clipboard.readText());
         assert.match(copied, /reason=reasoning-level-missing/);
         assert.match(copied, /selection=account:bigmodel-team-coding-plan\/GLM-5\.3/);
-        assert.match(copied, /No reasoning level selected/);
+        assert.match(copied, /No reasoning effort selected/);
         await mkdir(artifacts, { recursive: true });
         await page.screenshot({ path: join(artifacts, `subagent-error-${width}.png`) });
       } finally {

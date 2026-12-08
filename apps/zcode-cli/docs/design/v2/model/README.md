@@ -210,7 +210,7 @@ AI SDK 文档入口：
 `provider.*.models.*` 是模型能力元数据，加载时会投影成 `modelCatalog.overrides`：
 models map 的 key 默认就是运行时 model id，会原样传给对应 AI SDK provider；`name`
 只作为显示名。若未来支持别名，必须通过独立字段和测试明确 key 与运行时 id 的映射。
-`reasoning` 表示是否支持思考和可选思考级别，`modalities.input` / `attachment` 表示是否支持图片，
+`reasoning` 表示是否支持思考和可选推理强度，`modalities.input` / `attachment` 表示是否支持图片，
 `limit.context` 和 `limit.output` 表示上下文窗口与最大输出。能力元数据不能单独让模型可用；
 可运行模型仍必须由 `model` 或 `model.main` / `model.lite` 显式选择。
 `models.*.options` 和 `reasoning.providerOptionsByLevel.*` 可以写该 kind 的原始参数；

@@ -111,7 +111,7 @@ function Fixture() {
             statusTooltip={getToolCallErrorText({
               status: "failed",
               error:
-                "Cannot start subagent: No reasoning level selected / 未选择思考档位 [reason=reasoning-level-missing; selection=account:bigmodel-team-coding-plan/GLM-5.3]",
+                "Cannot start subagent: No reasoning effort selected / 未选择推理强度 [reason=reasoning-level-missing; selection=account:bigmodel-team-coding-plan/GLM-5.3]",
             })}
           />
         </section>

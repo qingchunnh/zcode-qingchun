@@ -504,9 +504,9 @@ async function selectThoughtLevelInScope(scope: string, thoughtLevel: string) {
     throw new Error(`reasoning effort 菜单没有出现 ${thoughtLevel}`);
   }
   const expectedLabels: Record<string, string[]> = {
-    high: ["High", "高"],
-    low: ["Low", "低"],
-    max: ["Max", "最高"],
+    high: ["High"],
+    low: ["Low"],
+    max: ["Max"],
   };
   await browser.waitUntil(
     async () => {

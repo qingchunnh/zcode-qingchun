@@ -47,7 +47,7 @@ const telegramCommandDescriptions = {
   workspace: "Select project",
   model: "Select model",
   mode: "Select mode",
-  thoughtLevel: "Select thinking level",
+  thoughtLevel: "Select reasoning effort",
   reply: "Select reply detail",
 } as const;
 

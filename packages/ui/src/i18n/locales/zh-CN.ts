@@ -3768,7 +3768,7 @@ const zhCN: Record<string, string> = {
   "settings.shortcuts.command.navigateForward": "前进",
   "settings.shortcuts.command.openModelMenu": "打开模型菜单",
   "settings.shortcuts.command.cycleSessionMode": "切换会话模式",
-  "settings.shortcuts.command.cycleThoughtLevel": "切换思考深度",
+  "settings.shortcuts.command.cycleThoughtLevel": "切换推理强度",
   "settings.shortcuts.command.findInTask": "任务内查找",
   "settings.shortcuts.command.openCommandCenter": "打开命令中心",
   "settings.shortcuts.command.openSettings": "打开设置",
@@ -6459,7 +6459,7 @@ const zhCN: Record<string, string> = {
   "chat.toolbar.connection.switchFailed": "切换连接失败，请重新选择后重试。",
   "chat.toolbar.combined.provider": "供应商",
   "chat.toolbar.combined.models": "模型",
-  "chat.toolbar.combined.effort": "思考强度",
+  "chat.toolbar.combined.effort": "推理强度",
   "chat.toolbar.combined.selectModel": "选择模型",
   "chat.toolbar.model.label": "选择模型",
   "chat.toolbar.draftConfigWriteFailed": "配置修改失败，请重试",
@@ -6510,19 +6510,19 @@ const zhCN: Record<string, string> = {
     "会话进行中，暂不能切换电脑操作；任务结束后可再试",
   "chat.toolbar.mode.description": "切换当前任务的权限/执行模式，例如默认、计划或接受编辑。",
   "chat.toolbar.thoughtLevel.label": "推理强度",
-  "chat.toolbar.thoughtLevel.tooltip": "思考级别",
-  "chat.toolbar.thoughtLevel.placeholder": "选择思考档位",
+  "chat.toolbar.thoughtLevel.tooltip": "推理强度",
+  "chat.toolbar.thoughtLevel.placeholder": "选择推理强度",
   "chat.toolbar.thoughtLevel.description":
-    "调整回答前的思考深度。通常越高越稳，但响应也会更慢一些。",
+    "调整回答前的推理强度。通常越高越稳，但响应也会更慢一些。",
   "chat.toolbar.thoughtLevel.value.off": "关闭",
   "chat.toolbar.thoughtLevel.value.on": "开启",
-  "chat.toolbar.thoughtLevel.value.minimal": "极低",
-  "chat.toolbar.thoughtLevel.value.low": "低",
-  "chat.toolbar.thoughtLevel.value.medium": "中",
-  "chat.toolbar.thoughtLevel.value.high": "高",
-  "chat.toolbar.thoughtLevel.value.xhigh": "极高",
-  "chat.toolbar.thoughtLevel.value.max": "最高",
-  "chat.toolbar.thoughtLevel.value.ultra": "极致",
+  "chat.toolbar.thoughtLevel.value.minimal": "Minimal",
+  "chat.toolbar.thoughtLevel.value.low": "Low",
+  "chat.toolbar.thoughtLevel.value.medium": "Medium",
+  "chat.toolbar.thoughtLevel.value.high": "High",
+  "chat.toolbar.thoughtLevel.value.xhigh": "XHigh",
+  "chat.toolbar.thoughtLevel.value.max": "Max",
+  "chat.toolbar.thoughtLevel.value.ultra": "Ultra",
   "chat.longRunning.expand": "展开长时间运行面板",
   "chat.longRunning.collapse": "收起长时间运行面板",
   "chat.longRunning.elapsedSeconds": "已运行 {seconds} 秒",
@@ -6891,9 +6891,9 @@ const zhCN: Record<string, string> = {
   "chat.toolCall.workflow.models.empty": "这台机器上没有配置模型",
   "chat.toolCall.workflow.models.provider": "模型供应商",
   "chat.toolCall.workflow.models.current": "当前",
-  "chat.toolCall.workflow.models.levels": "思考强度：{levels}（默认 {default}）",
-  "chat.toolCall.workflow.models.levelsNoDefault": "思考强度：{levels}",
-  "chat.toolCall.workflow.models.noLevels": "没有思考强度档位",
+  "chat.toolCall.workflow.models.levels": "推理强度：{levels}（默认 {default}）",
+  "chat.toolCall.workflow.models.levelsNoDefault": "推理强度：{levels}",
+  "chat.toolCall.workflow.models.noLevels": "没有推理强度档位",
   "chat.toolCall.workflow.models.truncated": "未显示全部模型",
 
   // ── 已保存工作流的 GUI 中枢：自动化页「工作流」标签、
@@ -7430,8 +7430,8 @@ const zhCN: Record<string, string> = {
   // `{model}` 是**解析过的模型名**（describeWorkflowSubagentModel），不是规范串：规范串里的
   // providerId 可能是一个 UUID，它只住在 tooltip 里。
   "chat.toolCall.workflow.run.subagentModel.label": "子代理 {model}",
-  // 模型名 + 思考强度：确认窗与 tooltip 说整句，卡与侧板只取模型名。
-  "chat.toolCall.workflow.subagentModel.withLevel": "{model} · 思考 {level}",
+  // 模型名 + 推理强度：确认窗与 tooltip 说整句，卡与侧板只取模型名。
+  "chat.toolCall.workflow.subagentModel.withLevel": "{model} · 推理 {level}",
   // 三个面共用的 tooltip：一句解释 + 换行 + 规范串（规范串由代码接在后面，不进词条）。
   "chat.toolCall.workflow.subagentModel.tooltip": "子代理运行在 {model}。主代理仍使用会话模型。",
   "chat.toolCall.todo.updating": "正在更新待办",
@@ -7698,7 +7698,7 @@ const zhCN: Record<string, string> = {
   "chat.permission.workflow.maxConcurrency": "最多 {count} 个子代理同时运行",
   // 子代理模型：模型只在用户开口要求时才写 `subagent_model`，
   // 所以这一行也是用户自己提的条件。只说子代理——主代理无论如何都留在会话模型上。
-  // `{model}` 是解析过的模型名（必要时带思考强度），不是规范串；规范串在这一行的 tooltip 里。
+  // `{model}` 是解析过的模型名（必要时带推理强度），不是规范串；规范串在这一行的 tooltip 里。
   "chat.permission.workflow.subagentModel": "子代理运行在 {model}",
   // 脚本给某些子代理点名了模型时（docs/dynamic-workflow/launch.md「Models the script names」）：那些
   // 名字不列（作者模型的选择），这一句只改口「默认」——它不再替每一个子代理说话。
@@ -8331,9 +8331,9 @@ const zhCN: Record<string, string> = {
     "描述希望 ZCode 在后台完成的工作、预期结果和约束，例如整理本周代码改动并生成站会摘要…",
   "offPeak.form.permissionWarning": "闲时执行时无人值守，需要确认的操作会暂停任务直到你响应。",
   "offPeak.form.modelLabel": "模型",
-  "offPeak.thought.max": "最高",
-  "offPeak.thought.high": "高",
-  "offPeak.thought.low": "低",
+  "offPeak.thought.max": "Max",
+  "offPeak.thought.high": "High",
+  "offPeak.thought.low": "Low",
   "offPeak.thought.enabled": "开启",
   "offPeak.thought.off": "关闭",
   "offPeak.thought.nothink": "不思考",

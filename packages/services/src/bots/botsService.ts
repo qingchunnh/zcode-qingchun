@@ -9362,7 +9362,7 @@ export function createBotsService(
             }
             const blockReason = await getContextTaskBlockReason(auth.context);
             if (blockReason) {
-              // Bugfix: task 运行中不展示模式/思考级别选择，避免和正在执行的上下文配置混淆。
+              // Bugfix: task 运行中不展示模式/推理强度选择，避免和正在执行的上下文配置混淆。
               return [createOutbound(message.actor, msg(auth.locale, blockReason))];
             }
             if (auth.context.mode === "draft" || !auth.context.activeTaskId) {

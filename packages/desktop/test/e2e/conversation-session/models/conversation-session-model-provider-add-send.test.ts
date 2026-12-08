@@ -78,7 +78,7 @@ describe("会话区设置页新增模型供应商首发 E2E", () => {
     });
     await assertSelectedAddedProviderModel(provider);
     // Bug 原因：旧 case 直接断言 high，却没有执行对应用户操作，结果会随模型默认值变化。
-    // 断言思考级别的 case 必须先显式选择目标档位，不能依赖产品默认配置。
+    // 断言推理强度的 case 必须先显式选择目标档位，不能依赖产品默认配置。
     await selectUpstreamThoughtLevelValue(EXPECTED_THOUGHT_LEVEL);
 
     const marker = `E2E_MODEL_PROVIDER_ADD_SEND_${runId}`;

@@ -460,7 +460,7 @@ export class AutomationRepo {
     if (selection) return selection;
     // 迁移已把旧默认写为 JSON null。SQL NULL 是缺配置，不能借旧列决定执行默认值。
     const followsWorkspace = row.model_selection === "null";
-    if (!followsWorkspace) throw new Error("Automation 模型选择不可用，请重新选择模型与思考档位");
+    if (!followsWorkspace) throw new Error("Automation 模型选择不可用，请重新选择模型与推理强度");
     return undefined;
   }
 

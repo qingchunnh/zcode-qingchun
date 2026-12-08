@@ -600,7 +600,7 @@ export interface IZCodeTaskService {
   /** 切换 task 模式 */
   setMode(params: { taskId: string; mode: ZCodeTaskMode }): Promise<void>;
 
-  /** 切换 configOption（模型、思考级别等），返回更新后的完整 configOptions 列表 */
+  /** 切换 configOption（模型、推理强度等），返回更新后的完整 configOptions 列表 */
   setConfigOption(params: {
     taskId: string;
     traceId: TraceId;

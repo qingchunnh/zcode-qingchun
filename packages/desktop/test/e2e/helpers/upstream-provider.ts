@@ -55,10 +55,10 @@ const E2E_PROVIDER_REPLAY_API_KEY = "e2e-fixture-key";
 const MODEL_SELECTION_RECENT_KEY_PREFIX = "zcode-model-selection-recent-v1";
 const UPSTREAM_THOUGHT_LEVEL_MAX_ATTEMPTS = 8;
 const UPSTREAM_THOUGHT_LEVEL_LABELS_BY_VALUE: Record<string, string[]> = {
-  high: ["High", "高"],
+  high: ["High"],
   disabled: ["Disabled", "关闭"],
   enabled: ["Enabled", "开启"],
-  max: ["Max", "最高"],
+  max: ["Max"],
 };
 export const UPSTREAM_MODEL_VALUES = getUpstreamModelValues(UPSTREAM_MODEL);
 

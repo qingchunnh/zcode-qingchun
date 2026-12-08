@@ -224,7 +224,7 @@ export function zcodeSessionSettingsToConfigOptions(
   if (settings.thoughtLevel.enabled) {
     configOptions.push({
       id: THOUGHT_LEVEL_CONFIG_ID,
-      name: "Thought Level",
+      name: "Reasoning Effort",
       category: "thought_level",
       type: "select",
       currentValue: resolveSettingsThoughtLevelCurrentValue(settings.thoughtLevel) ?? "",

@@ -469,12 +469,11 @@ async function selectThoughtLevelInScope(scope: string, thoughtLevel: string) {
 
 async function assertCurrentThoughtLabel(scope: string, thoughtLevel: string) {
   const acceptedLabels: Record<string, string[]> = {
-    low: ["low", "低"],
-    medium: ["medium", "中"],
-    high: ["high", "高"],
-    xhigh: ["extra high", "极高"],
-    // 修复原因：中文界面下 max 的 aria-label 是「最高」，旧表缺这一档只能匹配英文 max。
-    max: ["max", "最高"],
+    low: ["low"],
+    medium: ["medium"],
+    high: ["high"],
+    xhigh: ["xhigh"],
+    max: ["max"],
   };
   await browser.waitUntil(
     async () => {
@@ -494,7 +493,7 @@ async function assertCurrentThoughtLabel(scope: string, thoughtLevel: string) {
  * 控件显示占位、等用户重选，不回显磁盘上的原值。错误提示、保存禁用与原值不被改写由调用处断言。
  */
 async function assertThoughtLevelPlaceholder(scope: string) {
-  const placeholderLabels = ["select reasoning level", "选择思考档位"];
+  const placeholderLabels = ["select reasoning effort", "选择推理强度"];
   await browser.waitUntil(
     async () => {
       const label = await $(scope)

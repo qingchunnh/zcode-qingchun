@@ -2851,7 +2851,7 @@ export function createZCodeTaskServiceAdapter(
         });
         const model = current.settings.model.current;
         // 未绑定会话可以查看，但单独切档位不能猜测 Provider/Model。
-        if (!model) throw new Error("请先选择模型，再设置思考档位");
+        if (!model) throw new Error("请先选择模型，再设置推理强度");
         await sendConfigCasCommandV4(
           target,
           "switchModelConfig",

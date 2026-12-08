@@ -218,7 +218,7 @@ export interface WorkspaceZCodeUIState {
   isGhostSupplier: boolean;
   /** 当前 ghost 态来源 */
   supplierMismatchReason: ModelSelectionGhostReason | null;
-  /** ZCode Agent configOptions（模型、模式、思考级别等） */
+  /** ZCode Agent configOptions（模型、模式、推理强度等） */
   configOptions: ZCodeConfigOption[] | null;
   /** configOptions 加载状态 */
   configOptionsStatus: ConfigOptionsStatus;

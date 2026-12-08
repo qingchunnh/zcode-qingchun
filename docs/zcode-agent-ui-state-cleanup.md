@@ -15,5 +15,5 @@ UI 层只保留视图状态和必要的短期乐观态，session/runtime 的真�
 
 ## 后续方向
 
-- `configOptions` 后续继续对齐 `ZCodeSessionSettingsState`，UI 不再新增独立的模型、模式、思考级别镜像字段。
+- `configOptions` 后续继续对齐 `ZCodeSessionSettingsState`，UI 不再新增独立的模型、模式、推理强度镜像字段。
 - `queuedPromptsByTaskId` 和 replayable mirror 状态后续迁到 ZCode session runtime / host command queue。

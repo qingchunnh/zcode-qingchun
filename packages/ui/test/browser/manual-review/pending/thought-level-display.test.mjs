@@ -78,15 +78,15 @@ for (const width of [390, 1200]) {
           locale === "zh-CN"
             ? [
                 "关闭",
-                "极低",
-                "低",
-                "中",
-                "高",
-                "极高",
-                "最高",
-                "极致",
-                "极高",
-                "极高",
+                "Minimal",
+                "Low",
+                "Medium",
+                "High",
+                "XHigh",
+                "Max",
+                "Ultra",
+                "XHigh",
+                "XHigh",
                 "Provider default",
               ]
             : [
@@ -95,11 +95,11 @@ for (const width of [390, 1200]) {
                 "Low",
                 "Medium",
                 "High",
-                "Extra high",
+                "XHigh",
                 "Max",
                 "Ultra",
-                "Extra high",
-                "Extra high",
+                "XHigh",
+                "XHigh",
                 "Provider default",
               ];
         try {
