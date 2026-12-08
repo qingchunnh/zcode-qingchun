@@ -171,7 +171,7 @@ v4 现状载体：`SessionPane`（`sessionId===null` → `draftMode`）、`Conve
 | --------------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | workspace 切换菜单（搜索/最多5项/打开文件夹/SSH 远程入口/断连 remote 过滤） | `ChatEmptyWorkspacePreviewMenu`（ChatEmptyState.tsx） | 组件原样复用；壳层（WorkspaceShellLayout）构造 `draftComposerHeader` 经 V4WorkspaceChatArea/V4ChatPane → SessionPane → composer contextHeader | **完成（2026-07-07）**       |
 | Git 分支切换器（空态，锁定向上弹出）                                        | ChatView `contextHeaderContent`                       | 同上（`avoidPopoverCollisions=false` 旧 bugfix 保真）                                                                                         | **完成（2026-07-07）**       |
-| 时间问候语 + ZCode Logo                                                     | `ChatView/ChatViewEmptyState.tsx`                     | 恢复为 `v4/ConversationDraftEmptyState.tsx`（compactForRemoteControl prop 收敛为 max-md 响应式）                                              | **完成（2026-07-07）**       |
+| 时间问候语（不展示 ZCode Logo）                                           | `ChatView/ChatViewEmptyState.tsx`                     | `v4/ConversationDraftEmptyState.tsx` 仅渲染时间问候语（compactForRemoteControl prop 收敛为 max-md 响应式）                                | **完成（2026-07-07）**       |
 | 居中草稿布局（composer 垂直居中）                                           | `shouldUseCenteredDraftChatLayout`                    | SessionPane draft 分支：问候语 + composer（`centered`，max-w-2xl 去 sticky）垂直居中                                                          | **完成（2026-07-07）**       |
 | `TID_CHAT_EMPTY` e2e 锚点                                                   | ChatView 空态区                                       | draft 居中容器携带                                                                                                                            | **完成（2026-07-07）**       |
 | scratch workspace（临时工作区）入口                                         | `ChatEmptyScratchWorkspaceDialog`（经空态菜单）       | ✗（组件存活未接；旧入口不在菜单组件内部）                                                                                                     | 待接（需先确认旧触发点归属） |
@@ -183,7 +183,7 @@ v4 现状载体：`SessionPane`（`sessionId===null` → `draftMode`）、`Conve
 
 #### 5.2.1 低高度窗口标题位置（2026-07-30）
 
-- 默认高度继续使用现有“问候语 + composer dock”整体居中布局，不改变 Logo、标题、
+- 默认高度继续使用现有“问候语 + composer dock”整体居中布局，不改变标题、
   composer、横幅或模板之间的既有间距。
 - 草稿内容组采用连续的安全居中约束：上下空间充足时保持整体居中；空间不足时停止继续
   上移。桌面窗口继续使用跨页面共用的 `480 × 640px` 原生基础下限，renderer 禁止根据
@@ -191,8 +191,8 @@ v4 现状载体：`SessionPane`（`sessionId===null` → `draftMode`）、`Conve
   形成 `ResizeObserver → IPC → 原生窗口反向扩高` 的拖动反馈环。标题顶部保留 `52px`，
   最后一张卡片下方保留 `16px`；当前显示器或窗口无法容纳全部内容时，由草稿 timeline
   自身滚动保证内容可达。禁止按 `zh-CN`、`en-US` 或任何当前文案样本写死窗口总高度。
-  禁止通过固定高度断点在两套布局间硬切换，避免窗口跨过临界高度时标题、Logo 与 composer
-  整组跳动。默认宽屏下，问候标题、Logo 与 composer dock 必须共享
+  禁止通过固定高度断点在两套布局间硬切换，避免窗口跨过临界高度时标题与 composer
+  整组跳动。默认宽屏下，问候标题与 composer dock 必须共享
   同一条水平中心轴；空态布局容器不得让问候容器回退到起始边对齐。顶部与底部使用连续
   伸缩 spacer：空间充足时等分留白以保持原有整体居中，受限时分别停在 `52px` 与 `16px`
   下限，不能使用两条不同下限的 `1fr` Grid 轨道把底部错误抬高到 `52px`。
