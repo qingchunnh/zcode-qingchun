@@ -96,7 +96,7 @@ const messages = {
     statusModel: "模型",
     statusTask: "任务",
     statusState: "状态",
-    statusWorked: "已工作",
+    statusWorked: "已处理",
     statusProgress: "进展",
     statusDraft: "草稿",
     statusRemoteDisconnected: "远端未连接",

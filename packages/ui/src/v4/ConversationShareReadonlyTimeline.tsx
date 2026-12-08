@@ -1014,7 +1014,7 @@ function ReadonlySegment({
     setHistoryOpen(segment.assistantHistoryDefaultOpen);
   }, [segment.assistantHistoryDefaultOpen, segment.key]);
   // 与 App 对话页同一判据：入口跟随工作段状态，而不是「有无可折叠过程」。原先只在有
-  // assistantHistory 时显示，导致只有正文的轮缺少「已工作 N」，与 App 不一致。
+  // assistantHistory 时显示，导致只有正文的轮缺少「已处理 N」，与 App 不一致。
   const showStatus =
     !turnRunning && segment.workStatus !== undefined && segment.workStatus.state !== "running";
   const open = turnRunning || segment.assistantHistoryDefaultOpen || historyOpen;
@@ -1143,7 +1143,7 @@ function ReadonlyTurn({
         <div className="group/assistant-turn flex w-full flex-col gap-5">
           {unit.timelineOnly ? (
             // 与 App 对话页一致：只有分隔线的维护轮（如压缩）直接渲染 marker，不走工作段，
-            // 否则会在分隔线上方多出一条「已工作 N」。
+            // 否则会在分隔线上方多出一条「已处理 N」。
             <ReadonlyAssistantWorkItems
               rows={unit.assistantWorkRows}
               theme={theme}

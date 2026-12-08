@@ -3119,7 +3119,7 @@ export class ProductProjection {
     const header = this.turnHeaderForEvent(event);
     if (header?.executionKind === "controlOnly") {
       // controlOnly 没有 Agent 工时；尤其不能把 duration=0 下发给旧 UI，后者会为了
-      // 可读性把 0 秒格式化成“已工作 1 秒”。这里只收口可见轮次，不碰 session control——
+      // 可读性把 0 秒格式化成“已处理 1 秒”。这里只收口可见轮次，不碰 session control——
       // 除了 draft 的离场（见 leaveDraftAfterControlOnlyTurn）。
       const deltas = [
         ...this.upsertTurnHeader(event, headerState, undefined, payload.historyRoundCount),

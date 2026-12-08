@@ -83,7 +83,7 @@ function isVisibleAssistantWorkRow(row: AssistantWorkRow): boolean {
     // render-unit 边界裁掉它，避免 completed 状态绕过 streaming renderer 的空行过滤。
     return false;
   }
-  // EnterPlanMode 只是内部模式切换边界，把它当普通工具放进“已工作”，
+  // EnterPlanMode 只是内部模式切换边界，把它当普通工具放进“已处理”，
   // 会显示一条没有用户价值的“工具调用已执行”。只在 render unit 过滤，不改写协议投影，
   // 以保留 desktop continuous / web remote replayable 共用的运行态与恢复语义。
   return row.kind !== "toolCall" || row.toolName !== "EnterPlanMode";
@@ -106,7 +106,7 @@ function isTurnEndingTimelineMarkerRow(row: AssistantWorkRow): row is TimelineMa
  * artifact 行是分享投影追加到轮尾的产出物（insertDiscoveredArtifacts 插在该
  * productTurn 最后一行之后），但它同样属于 AssistantWorkRow，会成为 flow 的最后一行。
  * 于是折叠锚点的兜底条件「最后一行是 assistantText」失效——公开投影禁止 actions，
- * 分享页只有这条兜底——最终答复被卷进「已工作」并整轮默认展开。
+ * 分享页只有这条兜底——最终答复被卷进「已处理」并整轮默认展开。
  *
  * 它是追加的产出物、不属于对话流，按轮尾处理即可；与 browserTurnEndRows 摘轮尾截图同理。
  * 注意不能改成「取 flow 里最后一条 assistantText」：那会把 CUA 响应中途的正文
@@ -136,7 +136,7 @@ function splitTurnTailRows(rows: readonly AssistantWorkRow[]): {
 
 function isBrowserTurnEndRow(row: AssistantWorkRow): boolean {
   // 自动截图以完成态 tool row 持久化在最终正文之后，旧分组只把
-  // timeline boundary 识别为轮尾，导致截图被搬进上方“已工作”折叠区而不可见。
+  // timeline boundary 识别为轮尾，导致截图被搬进上方“已处理”折叠区而不可见。
   return (
     row.kind === "toolCall" &&
     row.display?.kind === "node_repl_images" &&

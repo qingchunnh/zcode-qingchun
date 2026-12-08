@@ -436,8 +436,8 @@ export interface ConversationComposerProps {
   /** 输入框布局，见 ChatPromptEditor；inline 是 Side Pane 完整视图浮窗的单行形态。 */
   layout?: "stacked" | "inline";
   /**
-   * 单行布局下对话运行中的工作时长（与流式消息「工作中 N 秒」同值），
-   * 占位文字改为「工作中 {时长}」；undefined 时沿用原占位。
+   * 单行布局下对话运行中的工作时长（与流式消息「处理中 N 秒」同值），
+   * 占位文字改为「处理中 {时长}」；undefined 时沿用原占位。
    */
   workingDurationMs?: number;
   /**

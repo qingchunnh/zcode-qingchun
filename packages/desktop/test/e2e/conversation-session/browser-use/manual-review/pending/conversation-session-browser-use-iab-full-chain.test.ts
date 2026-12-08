@@ -736,7 +736,7 @@ async function waitForConversationImageFacts(expectedCount: number, timeout = 30
                   [],
               ).find((button) => {
                 const text = button.innerText.replace(/\u00a0/g, " ").trim();
-                return text.startsWith("Worked for") || text.startsWith("已工作");
+                return text.startsWith("Worked for") || text.startsWith("已处理");
               });
               workGroupTrigger?.click();
               const actionRow = Array.from(

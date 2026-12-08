@@ -90,7 +90,7 @@ export interface ConversationLatestTurnSummary {
   /** 最后一个回合的 turnId；同一轮运行中和结束后不变。 */
   readonly turnKey: string | null;
   readonly running: boolean;
-  /** 运行中最后一个 work segment 的时长，与流式消息「工作中 N 秒」同值。 */
+  /** 运行中最后一个 work segment 的时长，与流式消息「处理中 N 秒」同值。 */
   readonly workDurationMs: number | undefined;
   /** 已结束回合的最终回答；运行中或回答未完成时为 null。 */
   readonly answer: { readonly rowId: number; readonly text: string } | null;

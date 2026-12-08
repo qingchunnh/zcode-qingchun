@@ -342,7 +342,7 @@ export interface ConversationTimelineProps {
   onComposerDockHeightChange?: (heightPx: number) => void;
   /**
    * 浮窗形态下上报最后一个回合的运行状态、运行时长与最终回答（同一个 render unit），
-   * 供输入框占位「工作中 N 秒」与回答气泡使用；值变化时才回调。
+   * 供输入框占位「处理中 N 秒」与回答气泡使用；值变化时才回调。
    */
   onLatestTurnSummaryChange?: (summary: ConversationLatestTurnSummary) => void;
   conversationFindQuery?: string;
@@ -703,7 +703,7 @@ function ConversationTimelineImpl({
       return;
     }
 
-    // 运行中的 assistant work 状态文案要显示“工作中 N 秒”并随时间推进；
+    // 运行中的 assistant work 状态文案要显示“处理中 N 秒”并随时间推进；
     // 完成态耗时由协议事实固定，builder 会拒绝把这个 UI 时钟用于已结束轮次。
     setLiveNowMs(Date.now());
     const timer = window.setInterval(() => {

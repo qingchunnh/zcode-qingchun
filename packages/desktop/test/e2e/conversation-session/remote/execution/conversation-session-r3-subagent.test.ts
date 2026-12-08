@@ -194,7 +194,7 @@ describe(`${CASE_MARKER}: 远端 Agent、工作流 actor 与辅助对话的项�
       90_000,
     );
 
-    // 打开子会话：Agent 工具行折叠在“已工作 N 秒”组里，先展开该组，再点 Agent 行的"打开侧栏"入口 → 第二个 pane。
+    // 打开子会话：Agent 工具行折叠在“已处理 N 秒”组里，先展开该组，再点 Agent 行的"打开侧栏"入口 → 第二个 pane。
     let childSessionId = "";
     await browser
       .waitUntil(

@@ -352,7 +352,7 @@ A direct live stream   -X->  B 绕过 replayable recovery
 - client-safe Hook row、startup/resume SessionStart product-turn 归位、cold merge、continuous/replayable
   delivery 已实现。
 - Renderer 使用 `ConversationTurnRenderUnit.hookInvocations` 独立承载摘要，不进入 assistant work、
-  “已工作”折叠或 ChatLoading 判定。
+  “已处理”折叠或 ChatLoading 判定。
 - Tooltip 与点击 Popover、中英文来源/状态、无正文终态、纯 admission blocked、async terminal open-state
   保持均有 focused test。
 - bootstrap 定向测试 3 files / 211 tests 通过；shared/UI 定向测试 4 files / 94 tests 通过。

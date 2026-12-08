@@ -18,13 +18,13 @@ V4 timeline 维护一个显式吸底状态机：
 └──────────────────────────┘                        └──────────────────────────┘
           │                                                     │
           │ running -> terminal：live tail 虚拟化、              │ terminal 折叠、测高、
-          │ “工作中”历史自动折叠、动态测高                       │ virtualizer 补偿
+          │ “处理中”历史自动折叠、动态测高                       │ virtualizer 补偿
           └────────────── 保持 FOLLOWING ────────────────────────┴─ 保持 DETACHED
 ```
 
 `FOLLOWING / DETACHED` 表达用户滚动意图，不是每次读取
 `scrollHeight - clientHeight - scrollTop` 得到的瞬时几何结果。终态切换会让 running live tail
-迁入虚拟历史，同时把“工作中”历史折为“已工作”；virtualizer 的估算、真实测高和折叠动画会在
+迁入虚拟历史，同时把“处理中”历史折为“已处理”；virtualizer 的估算、真实测高和折叠动画会在
 连续多个布局阶段改变 `scrollTop`。这些变化不是用户上滚，不能把 `FOLLOWING` 误判成
 `DETACHED`。
 

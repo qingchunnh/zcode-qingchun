@@ -63,7 +63,7 @@ export function readTaskWorkedDurationMs(snapshot: ZCodeSessionFile | null, task
     if (startedAt === null) {
       return null;
     }
-    // Bugfix: 第三方 /status 之前把运行时长塞进 Task 行；这里按 UI 的已工作时长语义单独输出 Worked。
+    // Bugfix: 第三方 /status 之前把运行时长塞进 Task 行；这里按 UI 的已处理时长语义单独输出 Worked。
     return Math.max(Date.now() - startedAt, 0);
   }
   const completedDurationMs = snapshot?.messages.findLast((message) => message.role === "assistant")?.durationMs;

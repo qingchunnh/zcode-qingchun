@@ -22,7 +22,7 @@
 - 一张卡只绑定一个 `task_id/provider/model`。Task B 观察到 Task A 的卡时正常推理且不提示。
 - 卡有效且属于当前 Task 时，模型选择器锁定；过期后自动解锁。
 - accelerated Turn 的 user input 保持普通消息样式，不展示 badge、底色、边框或其他装饰。
-- accelerated output 复用现有“已工作 {duration}”控件，仅将时长状态文字按 Figma
+- accelerated output 复用现有“已处理 {duration}”控件，仅将时长状态文字按 Figma
   `6076:8300` 显示为紫色强调；不新增独立 output badge。
 
 ## 2. 后端契约
@@ -476,7 +476,7 @@ MVP 不新增 session 数据库物理列。`message.data` 中的用户消息 `me
 分享统计继续通过 `sourceCommandId` join。历史消息的 Highspeed 展示身份则必须由 CLI 将
 持久化的 `metadata.highspeed` 投影到对应 `UserInputRow.highspeed`，Renderer 不得仅依赖
 进程内 `highspeedTurnStore` 判断紫色工时。这样卡过期、页面重载、session 冷恢复后，
-accelerated output 仍保持紫色“已工作”标识；缺少 metadata 的旧消息按普通消息处理。
+accelerated output 仍保持紫色“已处理”标识；缺少 metadata 的旧消息按普通消息处理。
 Highspeed 卡快照跟随 transcript 同时服务桌面 `continuous` 与手机 `replayable`，不新增
 独立恢复消息、snapshot 或第二份队列。
 
@@ -691,7 +691,7 @@ Figma 节点：`6012:18573`。
 
 Figma 节点：`6079:8738`。
 
-- 每个 Highspeed output 的“已工作”右侧展示 `HighSpeed` tag；普通 output 不展示。“节省约 {duration}”只允许在该轮 output 进入终态且完成态 meta 持久化后展示，生成中禁止提前展示。
+- 每个 Highspeed output 的“已处理”右侧展示 `HighSpeed` tag；普通 output 不展示。“节省约 {duration}”只允许在该轮 output 进入终态且完成态 meta 持久化后展示，生成中禁止提前展示。
 - 普通速度基线禁止使用固定常量。发送 accelerated turn 前通过轻量健康方法只请求 Coding Plan `/model-performance-day` 的 7 天数据，读取 `proMaxDecodeSpeed` 最新有效正数，并把该次采样值写入 Highspeed message meta；禁止为了 TPS 拉取 quota、activity、usage detail 或 30 天健康数据。
 - 轻量健康方法在 Service 层按 provider、团队上下文与时区缓存 5 分钟，并合并相同 key 的并发请求；Renderer 不再维护第二份 TPS 缓存。该读取在发送路径上只允许 best-effort 等待 `min(300ms, 1s 发送预算剩余)`（见 §3 规则 12）：超时即本轮不写 `regularTps`、不展示节省时间，请求不取消、由 Service 缓存供下一轮直接命中。
 - 卡有效期间由 CLI 在所属 `turnHeader` 累计 `outputTokens`，Renderer 仅在 Turn 完成时读取该权威值和实际工作时长，不提前展示节省时间。卡到期后调用一次 `/api/v1/highspeed/:card_id/healthy`，按 `highspeedTps = completion_tokens / duration_seconds` 得到卡级平均高速速度；若到期时最后一轮仍在生成，先保留本次采样，只有采样无有效正数或请求失败时才在最后一轮结束后补查一次。

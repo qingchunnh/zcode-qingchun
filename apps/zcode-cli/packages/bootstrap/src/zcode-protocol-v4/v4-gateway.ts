@@ -2179,7 +2179,7 @@ export class ConversationV4Gateway {
    * 会话——真 runtime 活在 run service 里、宿主刻意没有 record；嵌套 SessionPane 的发现
    * 查询带着 actor id 打到这里，旧判定就对一条**正在运行**的会话物化出第二个（幽灵）
    * runtime：它向同一份事件日志追加 SessionResumed、丢弃 pending steer、重放 resume hooks，
-   * 双写把序列账搞乱，transcript 从此定格（症状是直播冻结在「已工作 xx 秒」）。
+   * 双写把序列账搞乱，transcript 从此定格（症状是直播冻结在「已处理 xx 秒」）。
    */
   private async ensureHostRecordForJournalRead(
     sessionId: string,

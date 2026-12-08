@@ -146,7 +146,7 @@ async function waitForExpandedAskUserQuestionBlockContaining(text: string, timeo
   try {
     await browser.waitUntil(
       async () => {
-        // V4 已移除旧历史属性；失败录像中的已工作详情仍折叠，须先经真实 UI 展开。
+        // V4 已移除旧历史属性；失败录像中的已处理详情仍折叠，须先经真实 UI 展开。
         await expandAssistantHistoriesWithContent();
         latest = await getExpandedAskUserQuestionBlockDiagnostics(text);
         return latest.matched;

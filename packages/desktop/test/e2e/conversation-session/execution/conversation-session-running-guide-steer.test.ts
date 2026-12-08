@@ -322,7 +322,7 @@ Message from coordinator:
       guideTwoMarker,
       middleAssistantMarker: `guide-batch-no-middle-${runId}`,
     };
-    // 相邻 guide 共用第一条开启的工作段，中间不出现空的“已工作”。
+    // 相邻 guide 共用第一条开启的工作段，中间不出现空的“已处理”。
     const expectedSequence = [
       "base-user",
       "work-segment",

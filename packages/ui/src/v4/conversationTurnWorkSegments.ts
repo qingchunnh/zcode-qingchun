@@ -57,8 +57,8 @@ export function resolveConversationTurnWorkDurationMs(
   if (!header) return undefined;
   if (header.activeMs !== undefined) return header.activeMs;
   if (header.endedAt !== undefined) return Math.max(header.endedAt - header.startedAt, 0);
-  // UI 每秒传入 nowMs 只用于运行中“工作中 N 秒”；完成态缺少
-  // activeMs/endedAt 时不能继续吃当前时钟，否则历史“已工作”会随时间增长。
+  // UI 每秒传入 nowMs 只用于运行中“处理中 N 秒”；完成态缺少
+  // activeMs/endedAt 时不能继续吃当前时钟，否则历史“已处理”会随时间增长。
   if (isRunning && options.nowMs !== undefined) {
     return Math.max(options.nowMs - header.startedAt, 0);
   }

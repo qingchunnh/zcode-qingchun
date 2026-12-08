@@ -29,7 +29,7 @@ import type { SessionGoal } from "@zcode/contracts";
  * runtime history（模型下一回合看得到）、再补一组无模型输出的完整 turn 边界
  * （`TurnStarted{executionKind:"controlOnly"}` + `TurnComplete{response:""}`）——否则 live
  * ProductProjection 收不到 TurnStarted，query 要等冷恢复才现身，且 0ms 控制轮会被 modelChange
- * marker 误显示成「已工作 1 秒」。唯一实质差异是这条消息**怎么落**（真实 user prompt vs 带
+ * marker 误显示成「已处理 1 秒」。唯一实质差异是这条消息**怎么落**（真实 user prompt vs 带
  * `workflowLaunch` 元数据的 synthetic user 消息）与标题/后续副作用，各由 `persistMessage` 回调
  * 与 `afterTurnBoundary` 回调注入。
  */
@@ -84,7 +84,7 @@ export async function emitControlOnlyUserTurn(
         messageId,
         ...(options.inputId ? { inputId: options.inputId } : {}),
         // 可见 query 需要独立 turn 才能实时展示，但它本身不执行 Agent。缺少该状态
-        // 时 modelChange marker 会让 UI 把 0ms 控制轮误显示成「已工作 1 秒」并短暂覆盖
+        // 时 modelChange marker 会让 UI 把 0ms 控制轮误显示成「已处理 1 秒」并短暂覆盖
         // session running/activeWorks。
         executionKind: "controlOnly",
         ...(options.inputSource ? { inputSource: options.inputSource } : {}),

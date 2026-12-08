@@ -119,7 +119,7 @@ async function snippet(path: string, tail = false) {
 }
 async function setExpanded(id: string, expanded: boolean) {
   await waitForToolCallBlockByToolCallId(id);
-  // 修复原因：已结束轮次的工具被收进“已工作”历史，且工具摘要分组（abb6b25588）默认收起，
+  // 修复原因：已结束轮次的工具被收进“已处理”历史，且工具摘要分组（abb6b25588）默认收起，
   // 子项触发器只有展开历史与分组后才挂载；先逐层展开再取触发器（进行中的轮次两者都是 no-op）。
   await browser.waitUntil(
     async () => {

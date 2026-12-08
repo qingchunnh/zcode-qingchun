@@ -170,9 +170,9 @@ describe("Side Pane 完整视图浮窗（SPFV provider）", () => {
             const placeholder =
               document.querySelector(inputSelector)?.getAttribute("aria-placeholder") ?? "";
             return (
-              /^(?:Working for [0-9]+[smhd]|工作中 [0-9]+ [秒分时天])/.test(placeholder) &&
+              /^(?:Working for [0-9]+[smhd]|处理中 [0-9]+ [秒分时天])/.test(placeholder) &&
               !Array.from(document.querySelectorAll(labelSelector)).some((element) =>
-                /^(?:Working for|工作中)/.test(element.textContent?.trim() ?? ""),
+                /^(?:Working for|处理中)/.test(element.textContent?.trim() ?? ""),
               )
             );
           },

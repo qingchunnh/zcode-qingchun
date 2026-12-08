@@ -142,7 +142,7 @@ export function getZCodeGoalIterationByAssistantMessageId(
     }
     if (currentIteration === 0 && message.info.time.created >= target.createdAt) {
       // 旧会话里 goal 创建输入可能没有 `/goal` 可见气泡或时间早于 target.createdAt。
-      // 第一条 goal 之后的 assistant 仍要归入第 1 次迭代，否则历史区会退回普通“已工作”。
+      // 第一条 goal 之后的 assistant 仍要归入第 1 次迭代，否则历史区会退回普通“已处理”。
       currentIteration = 1;
     }
     if (currentIteration > 0) {

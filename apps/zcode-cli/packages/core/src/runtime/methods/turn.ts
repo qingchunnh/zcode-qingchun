@@ -217,7 +217,7 @@ export async function executeTurnCommand(
   let userMessageId: MessageId | undefined;
   let loopState: RegularTurnLoopState | undefined;
   let shouldRetryTitleGenerationAfterTurn = false;
-  // 线上“已工作 N 秒”但没有终态的根因候选是：内层 Turn try/catch 之前的 await
+  // 线上“已处理 N 秒”但没有终态的根因候选是：内层 Turn try/catch 之前的 await
   // 拒绝直接穿出。记录当前阶段并区分是否已被内层处理，便于生产日志还原卡点。
   let turnPhase = "queued";
   let turnFailureHandled = false;

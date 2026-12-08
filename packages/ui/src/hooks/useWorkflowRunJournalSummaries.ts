@@ -52,7 +52,7 @@ export function useWorkflowRunJournalSummaries(options: {
    * journal 按**父会话**建键，而嵌套只读 transcript
    * （dwf actor / subagent）的 SessionPane 曾无差别地带着子会话 id 发出这条查询。
    * 空手而归只是小头；大头是 CLI 的冷会话前置会为一条**正在运行**的 detached 会话
-   * 物化第二个（幽灵）runtime——双写同一份事件日志，直播冻结在「已工作 xx 秒」。
+   * 物化第二个（幽灵）runtime——双写同一份事件日志，直播冻结在「已处理 xx 秒」。
    * CLI 侧已按 hasLiveConversation 收口；这里是 UI 侧的那半：不该问的 pane 根本不问。
    */
   enabled?: boolean;

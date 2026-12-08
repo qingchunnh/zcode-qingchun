@@ -1700,7 +1700,7 @@ async function openMobileTask(page: Page, taskId: string): Promise<void> {
 }
 
 async function expandMobileHistory(page: Page): Promise<void> {
-  // 完成的轮次会把工具调用折叠进「已工作」历史区；要先等触发器渲染再展开，否则遍历时还是空列表。
+  // 完成的轮次会把工具调用折叠进「已处理」历史区；要先等触发器渲染再展开，否则遍历时还是空列表。
   // 只展开一次并等每个触发器确认已打开，避免展开未完成时再点一次又折叠回去。
   const triggers = page.locator(`[data-testid^="${TID_CHAT_ASSISTANT_HISTORY_TRIGGER}-"]`);
   await triggers.first().waitFor({ state: "visible", timeout: 60_000 });
@@ -1710,7 +1710,7 @@ async function expandMobileHistory(page: Page): Promise<void> {
       async () => (await trigger.getAttribute("data-history-open")) === "true",
       {
         timeout: 10_000,
-        timeoutMsg: "手机端「已工作」历史区没有展开",
+        timeoutMsg: "手机端「已处理」历史区没有展开",
       },
     );
   }

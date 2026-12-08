@@ -1,7 +1,7 @@
 import type { ZCodePersistedMessage, ZCodePersistedMessagePart } from "./zcode-task-types-core.js";
 
 // ZCode runtime 把同一个 user turn 里**每一轮 LLM 调用**落成独立的 assistant 消息（各带 time.created/completed）。
-// 老 task projection 模型每个 turn 只有一条 assistant，UI 也按这个模型设计（一条 assistant → 一个"已工作 X 秒"块）。
+// 老 task projection 模型每个 turn 只有一条 assistant，UI 也按这个模型设计（一条 assistant → 一个"已处理 X 秒"块）。
 // 这里把映射后相邻的 assistant 合并回一条，恢复"一个 turn 一条 assistant"的不变式；
 // 旧投影数据本身就是严格交替的，对它来说是 no-op。
 //
@@ -65,7 +65,7 @@ function mergeAssistantPair(
       ? undefined
       : (first.thought ?? "") + (next.thought ?? "");
 
-  // 任一轮还没有 completed time 就视为整 turn 未结束；duration 留空让 UI 显示"工作中"。
+  // 任一轮还没有 completed time 就视为整 turn 未结束；duration 留空让 UI 显示"处理中"。
   const durationMs =
     first.durationMs === undefined || next.durationMs === undefined
       ? undefined

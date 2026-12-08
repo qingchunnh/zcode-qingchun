@@ -39,4 +39,4 @@
 - 单片段 assistant 消息保持原样，不额外制造空容器
 - `latest-message` 只承载普通 assistant 文本响应，不承载 thought 或 tool block
 - `change summary` 仍然归属于当前 assistant 消息，但语义上独立于 history/latest 分层
-- 工作时长按语言使用自然的单位间距：英文数字与单位紧贴（如 `Worked for 7m 30s`），中文数字与单位之间保留空格（如 `已工作 7 分 30 秒`）；多个时长片段之间统一用一个空格分隔
+- 工作时长按语言使用自然的单位间距：英文数字与单位紧贴（如 `Worked for 7m 30s`），中文数字与单位之间保留空格（如 `已处理 7 分 30 秒`）；多个时长片段之间统一用一个空格分隔

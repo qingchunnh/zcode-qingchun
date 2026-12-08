@@ -76,7 +76,7 @@ async function assertMobileEmptyHistory() {
       expect(await turn.locator(TRIGGER).count()).toBe(0);
       expect(await turn.locator(CONTENT).count()).toBe(0);
       const before = await turn.boundingBox();
-      await turn.getByText(/已工作|Worked/).click();
+      await turn.getByText(/已处理|Worked/).click();
       expect((await turn.boundingBox())!.height).toBe(before!.height);
       await page.screenshot({ path: join(artifacts(), `background-empty-mobile-${theme}.png`) });
     }
@@ -161,7 +161,7 @@ async function assertEmptyHistory(marker: string) {
     heightDelta: 0,
     scrollDelta: 0,
   });
-  expect(result.status).toMatch(/已工作|Worked/);
+  expect(result.status).toMatch(/已处理|Worked/);
 }
 
 interface Sample {

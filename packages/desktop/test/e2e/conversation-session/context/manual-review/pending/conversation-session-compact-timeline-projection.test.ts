@@ -78,7 +78,7 @@ describe("会话区 Compact Timeline Projection E2E", () => {
     expect(await countUpstreamRequestsContainingAll([COMPACT, MARKER])).toBe(before + 1);
   });
 
-  it("manual compact failed 横线不会把同一轮已工作切成多段", async function () {
+  it("manual compact failed 横线不会把同一轮已处理切成多段", async function () {
     this.timeout(120000);
     await prepareV4ConversationE2E();
     const prompt = `${MARKER}_MANUAL_SPLIT_SEED`;

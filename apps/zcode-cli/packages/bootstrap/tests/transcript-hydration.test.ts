@@ -3696,7 +3696,7 @@ describe("transcript 附件合成（M5④）", () => {
     ];
     const { projection } = reduce(messages);
     const rows = projection.getSnapshot().rows.window;
-    // 宿主消息本身无可渲染内容：不产生第三个 turnHeader，也不产生空「已工作」壳。
+    // 宿主消息本身无可渲染内容：不产生第三个 turnHeader，也不产生空「已处理」壳。
     expect(rows.filter((row) => row.kind === "turnHeader")).toHaveLength(2);
     // marker 仍由选型事实重建（宿主的 defaultModelSelection 占位不参与选型来源）。
     expect(

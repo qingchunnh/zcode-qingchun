@@ -7,7 +7,7 @@
 ## 行为约束
 
 - timeline divider 需要先归类为 worklog 或 boundary，再生成 ChatView render row。
-- compact 是 assistant turn 的 worklog：auto compact completed 可以挂到后续 assistant 的 history prefix，被“已工作 xxx”折叠；running / retrying compact 仍要保持可见。
+- compact 是 assistant turn 的 worklog：auto compact completed 可以挂到后续 assistant 的 history prefix，被“已处理 xxx”折叠；running / retrying compact 仍要保持可见。
 - goal verification 和 session fork 是 boundary：不得挂到前一个或后一个 assistant 的 history prefix / suffix 中。
 - 上下文压缩开始时，发送 `/compact` 后本地立即插入 `context_compaction` started divider，用户应马上看到“上下文正在压缩”状态；完成后同一 divider 更新为 completed。
 - 本地 optimistic compact divider 和 agent lifecycle divider 必须合并为同一条 UI 消息。agent lifecycle 可能没有 `inputId`，此时用“最新的本地 running compact divider + 非本地 operationId”作为兜底匹配。

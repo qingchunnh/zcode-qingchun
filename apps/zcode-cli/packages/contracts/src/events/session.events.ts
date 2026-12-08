@@ -383,7 +383,7 @@ export interface BackgroundResultOriginMeta {
 
 /**
  * turn 是否承载真实 Agent 执行。controlOnly 只为可见控制输入建立时间线边界，
- * 不得推进 session running/activeWorks，也不应产生“工作中/已工作”状态。
+ * 不得推进 session running/activeWorks，也不应产生“处理中/已处理”状态。
  */
 export type TurnExecutionKind = "agent" | "controlOnly";
 

@@ -10873,7 +10873,7 @@ describe("workflow-direct-launch 启动轮投影", () => {
       workflowLaunch,
     });
 
-    // controlOnly：不残留 running / activeWorks（旧 UI 会把 0ms 误显示成「已工作 1 秒」）。
+    // controlOnly：不残留 running / activeWorks（旧 UI 会把 0ms 误显示成「已处理 1 秒」）。
     expect(snapshot.control.activeWorks).toEqual([]);
   });
 

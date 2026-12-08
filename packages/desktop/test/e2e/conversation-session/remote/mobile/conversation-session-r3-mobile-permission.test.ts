@@ -301,7 +301,7 @@ describe(`${CASE_MARKER}: 权限阻塞在手机端呈现、重建手机 bridge �
     facts.mobilePermissionAfterRepair = mobilePermission;
     expect(mobilePermission.interactionIds).toEqual([pendingId]);
     expect(await waitForPermissionInteractionId(CASE_MARKER)).toBe(pendingId);
-    // 同一阻塞：重建后仍是同一文件的权限请求、同样的选项数（文本含“工作中 N 秒”计时与截断，不做全文相等比较）。
+    // 同一阻塞：重建后仍是同一文件的权限请求、同样的选项数（文本含“处理中 N 秒”计时与截断，不做全文相等比较）。
     const first = facts.mobilePermissionFirst as { text: string; optionCount: number };
     expect(mobilePermission.optionCount).toBe(first.optionCount);
     expect(mobilePermission.text).toContain("permission-output.txt");

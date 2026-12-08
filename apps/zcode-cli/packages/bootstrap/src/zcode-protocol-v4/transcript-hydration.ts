@@ -1268,7 +1268,7 @@ function acceptedTurnModel(
 }
 
 // preface 轮开轮门槛：只含 model_change/session_fork 宿主等不可渲染内容的 assistant
-// 消息不开轮，避免合成出只有「已工作」壳的空轮。
+// 消息不开轮，避免合成出只有「已处理」壳的空轮。
 function assistantMessageHasSynthesizableContent(message: MessageWithParts): boolean {
   return message.parts.some((part) => {
     switch (part.type) {

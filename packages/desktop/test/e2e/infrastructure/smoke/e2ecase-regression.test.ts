@@ -457,20 +457,20 @@ async function waitForWorkingZeroStatus() {
     },
     {
       timeout: 15000,
-      timeoutMsg: `发送消息后没有出现“工作中 0 秒”状态，body=${lastBodyText.slice(0, 1000)}`,
+      timeoutMsg: `发送消息后没有出现“处理中 0 秒”状态，body=${lastBodyText.slice(0, 1000)}`,
     },
   );
 
   const snapshot = await getWorkingStatusSnapshot();
   if (!snapshot) {
-    throw new Error("发送消息后没有出现“工作中 0 秒”状态");
+    throw new Error("发送消息后没有出现“处理中 0 秒”状态");
   }
   return snapshot;
 }
 
 async function getWorkingStatusSnapshot() {
   return browser.execute(() => {
-    const workingZeroPattern = /工作中\s*0\s*秒|Working for\s*0\s*(s|sec|second)/i;
+    const workingZeroPattern = /处理中\s*0\s*秒|Working for\s*0\s*(s|sec|second)/i;
     const candidates = Array.from(document.querySelectorAll<HTMLElement>(".history-message"));
     const target = candidates.find((element) => workingZeroPattern.test(element.innerText));
     if (!target) {
@@ -487,7 +487,7 @@ async function getWorkingStatusSnapshot() {
 async function assertWorkingStatusPositionStable(initialTop: number) {
   await browser.pause(350);
   const snapshot = await browser.execute(() => {
-    const workingPattern = /工作中\s*\d+\s*秒|Working for\s*\d+\s*(s|sec|second)/i;
+    const workingPattern = /处理中\s*\d+\s*秒|Working for\s*\d+\s*(s|sec|second)/i;
     const target = Array.from(document.querySelectorAll<HTMLElement>(".history-message")).find(
       (element) => workingPattern.test(element.innerText),
     );
@@ -501,7 +501,7 @@ async function assertWorkingStatusPositionStable(initialTop: number) {
   });
 
   if (!snapshot) {
-    throw new Error("工作中状态在稳定性检查期间消失");
+    throw new Error("处理中状态在稳定性检查期间消失");
   }
 
   expect(Math.abs(snapshot.top - initialTop)).toBeLessThanOrEqual(2);

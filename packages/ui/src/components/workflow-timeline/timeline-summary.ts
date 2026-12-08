@@ -71,7 +71,7 @@ export function workflowPhasesDetail(
     : `${phases} · ${count(format, "chat.toolCall.workflow.card.hole", "chat.toolCall.workflow.card.holes", holes)}`;
 }
 
-/** 子代理那一段：跑着时数工作中的，结束后数总数（投影与静态图取大）。 */
+/** 子代理那一段：跑着时数处理中的，结束后数总数（投影与静态图取大）。 */
 function agentsPart(
   format: FormatMessage,
   model: WorkflowTimelineModel,
@@ -98,7 +98,7 @@ function agentsPart(
 /**
  * 卡片表头右侧的细节：**只说阶段数与子代理数**（卡上不要出现「步」，只留
  * 阶段与子代理）。编写中 / 待确认按静态图数；联接到 run 后阶段数不变、子代理改成
- * 「n 个工作中」（跑着）或总数（结束）。步数、token、轮次、产物数都不再上表头——它们留在
+ * 「n 个处理中」（跑着）或总数（结束）。步数、token、轮次、产物数都不再上表头——它们留在
  * run 详情页的摘要行（`workflowSummaryParts`）。
  */
 export function workflowHeaderDetail(

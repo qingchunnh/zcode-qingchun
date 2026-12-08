@@ -174,7 +174,7 @@ interface TimelineRenderRow {
 
 上下文压缩是 assistant turn 的中间过程，属于 `workLog`：
 
-- auto compact completed 可以被“已工作 xxx”折叠。
+- auto compact completed 可以被“已处理 xxx”折叠。
 - running / retrying compact 需要保持可见，避免用户看不到当前状态。
 - compact row 的稳定身份优先使用 `operationId`，本地 optimistic 与 agent lifecycle 用
   `inputId` / `operationId` 合并。
@@ -184,7 +184,7 @@ interface TimelineRenderRow {
 goal verify 是 assistant 输出后的裁判事件，属于 `postTurnEvents`：
 
 - 必须在被验证的 assistant 输出之后出现。
-- 不得进入“已工作 xxx”折叠。
+- 不得进入“已处理 xxx”折叠。
 - UI row key 必须是 `goal:${targetId}:iteration:${goalIteration}`。
 - `verificationId` 是 verifier attempt id，只能用于 attempts 明细，不能作为 row key。
 - 同一 `targetId + goalIteration` 的 started / completed / failed / cancelled 必须更新同一条 row。
@@ -195,7 +195,7 @@ goal verify 是 assistant 输出后的裁判事件，属于 `postTurnEvents`：
 
 fork 是 conversation lineage event，不属于 assistant worklog：
 
-- 不得被“已工作 xxx”折叠。
+- 不得被“已处理 xxx”折叠。
 - 有 `targetMessageId` 时可跳回父会话源消息。
 - 只有 `parentSessionId` 的旧数据只能恢复不可跳转 fallback row。
 

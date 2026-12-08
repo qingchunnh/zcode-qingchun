@@ -339,7 +339,7 @@ background result 回到 main 后，provider 视角可以用 `role=user` 作为�
 真实用户 Q2 -> assistant A2 [retry]  # A2 成为新的全时间线最新 assistant，且有 realUser cause
 ```
 
-当 background result 触发 main 继续运行时，UI 的“已工作多久”抽屉使用一个新的 foreground work interval，不把后台等待时间并入上一次 assistant interval。产品观感可以是“会话突然又开始了”，但状态上是 background result 触发的新 foreground run。
+当 background result 触发 main 继续运行时，UI 的“已处理多久”抽屉使用一个新的 foreground work interval，不把后台等待时间并入上一次 assistant interval。产品观感可以是“会话突然又开始了”，但状态上是 background result 触发的新 foreground run。
 
 本文中的 `sessionBusy` 指 `prewarming`、`running`，或任何 completion-blocking `activeWork!=empty` 的上下文。仅有 `backgroundWork!=empty` 时，`sessionBusy=false`，completed-only 操作可以按各自 guard 开放。
 
@@ -460,7 +460,7 @@ background result 真正触发 model-only wake 时，无论 live 还是 cold 都
 
 `guide` 模式不表示可以改写已经发给 provider 的 in-flight 请求。它只允许把完整 input intent 提交给运行时的 turn-steer 机制，等待运行时确认注入、拒绝或回退。guide 不适用、带 attachments、compact/verifier busy 或 runtime 拒绝 steer 时，必须以原字段回退 CLI queue。empty、超限或 admission/runtime reject 必须返回显式 `rejected/failed`，让 UI 保留文本与附件。无论是 `queue` 还是 `guide`，用户输入都必须保留：不能从 composer 或临时状态消失后，既不在 queue/guided row/transcript 中，也没有显式 `rejected/failed/discarded` 结果。
 
-运行时确认注入一条 guide 后，产品轮次不变，但 CLI 必须在 `turnHeader.workSegments` 中关闭上一 visual work segment，并以 guided user 的稳定实体 ID 开启新 segment。同一次取出的多条 guide（两条之间没有主模型 step）只由第一条开启一个 segment，后续 guide 并入该段；两条 guide 之间有模型 step 时，即使这一步没有可见行，后一条也开启新 segment。CLI 按模型 step 判定边界：live 由主模型流事件与主轮 `ModelComplete` 关闭当前取出，cold hydration 为每条 assistant 消息合成同样的流起始事件，两边得到同一份 segment。UI 只按 `workSegments[].triggerEntityId` 切分视觉工作段，不自行判断是否同一次取出；缺少 turn header 或 `workSegments` 的旧快照才回退为“上一行已是 guided user 时并入”。UI 为每个 segment 独立展示和折叠“已工作/工作中”；这只是工作区边界，不改变最终 assistant 的 fork/retry/action 归属。
+运行时确认注入一条 guide 后，产品轮次不变，但 CLI 必须在 `turnHeader.workSegments` 中关闭上一 visual work segment，并以 guided user 的稳定实体 ID 开启新 segment。同一次取出的多条 guide（两条之间没有主模型 step）只由第一条开启一个 segment，后续 guide 并入该段；两条 guide 之间有模型 step 时，即使这一步没有可见行，后一条也开启新 segment。CLI 按模型 step 判定边界：live 由主模型流事件与主轮 `ModelComplete` 关闭当前取出，cold hydration 为每条 assistant 消息合成同样的流起始事件，两边得到同一份 segment。UI 只按 `workSegments[].triggerEntityId` 切分视觉工作段，不自行判断是否同一次取出；缺少 turn header 或 `workSegments` 的旧快照才回退为“上一行已是 guided user 时并入”。UI 为每个 segment 独立展示和折叠“已处理/处理中”；这只是工作区边界，不改变最终 assistant 的 fork/retry/action 归属。
 
 `followupInput.mode` 只决定普通 assistant 运行态中普通文本是排队还是尝试 guide。对于 `activeWork.kind=compact`、`activeWork.kind=goalVerifier` 等 `sessionEnded=false` 但不可 steer 的上下文，guide 不生效，普通文本和 `/goal` 都按 deferred input 进入 queue。
 
@@ -525,7 +525,7 @@ Fork 是从父 session 的某个稳定 assistant turn 派生 child session。它
 | `fork.queuePolicy` | 父 queue 保留；child queue 为空 |
 | `fork.backgroundPolicy` | 父 session 的 live background bash/subagent、pending background result 和 continuation inbox 不复制到 child；已在 fork 点之前 materialize 成稳定 transcript 的 background result 才会随历史复制 |
 | `fork.workspacePolicy` | running fork 只复制对话，不 rewind 共享 workspace；completed/idle 既有 checkpoint 行为本轮不扩大 |
-| `fork.timeline` | fork notice 是 turn boundary，不进入 assistant 工作历史，也不被“已工作”折叠 |
+| `fork.timeline` | fork notice 是 turn boundary，不进入 assistant 工作历史，也不被“已处理”折叠 |
 | `fork.failure` | 桌面与手机收到非 accepted/duplicate ACK 或传输失败时显示本地化失败提示，保留当前任务，不自动重试；失败原因进入诊断日志 |
 | `fork.targetCwd` | 可选 `{ cwd, childSessionId, worktreeCreation }`。缺省时 child 在父 cwd；带上时 child 留在父 workspace，cwd 换成受管 worktree，ID 用 Host 预分配值，仍只复制对话 |
 

@@ -38,7 +38,7 @@
 时钟规则（消灭 P1-11 类时钟补丁）：
 
 - `type Timestamp = number`（Unix ms，**一律 CLI 时钟**）。客户端禁止拿本地时钟与协议 Timestamp 相减。
-- 每帧信封携带 `sentAt`（§3.2），客户端据此维护 `clockOffset ≈ sentAt - localNow`，「已工作 N 秒」等实时跳动 = `localNow + clockOffset - startedAt`。
+- 每帧信封携带 `sentAt`（§3.2），客户端据此维护 `clockOffset ≈ sentAt - localNow`，「已处理 N 秒」等实时跳动 = `localNow + clockOffset - startedAt`。
 - 权威工时（`turnHeader.activeMs`，§4.4）由 CLI 在完成时下发，客户端跳动值仅是过渡展示，终值以权威为准。
 
 `revision` 与 `seq` 的关系：`revision` 是「结构性事件」计数（§4.5 定义），`seq` 是全部事件计数；两者都由日志确定性派生，`revision ≤ seq`。
@@ -906,7 +906,7 @@ interface RowActions {
 interface TurnHeaderRow extends RowBase {
   kind: "turnHeader";
   // 一个 product turn 的边界：权威工时 + 每轮文件摘要；guide 内部视觉边界见 workSegments。
-  // 普通 turn 仍只有一个「已工作 N 秒」折叠头；guide turn 按 workSegments 渲染多个独立折叠头。
+  // 普通 turn 仍只有一个「已处理 N 秒」折叠头；guide turn 按 workSegments 渲染多个独立折叠头。
   origin: "userInput" | "backgroundResult" | "goalContinuation" | "editRerun";
   state: "running" | "completedSuccess" | "completedInterrupted" | "failed";
   startedAt: Timestamp;

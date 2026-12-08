@@ -288,7 +288,7 @@ async function positionLatestHistoryTriggerForDetachedToggle(): Promise<void> {
     return true;
   });
   if (!positioned) {
-    throw new Error("P08 无法把最新“已工作”触发器定位到 detached 视口");
+    throw new Error("P08 无法把最新“已处理”触发器定位到 detached 视口");
   }
 
   await browser.waitUntil(
@@ -572,7 +572,7 @@ async function installChatLoadingLayoutProbe() {
         ).some((trigger) => {
           const rect = trigger.getBoundingClientRect();
           return (
-            /^(Working|工作中)/u.test(trigger.innerText.trim()) && rect.width > 0 && rect.height > 0
+            /^(Working|处理中)/u.test(trigger.innerText.trim()) && rect.width > 0 && rect.height > 0
           );
         }),
         loadingAligned: Boolean(
